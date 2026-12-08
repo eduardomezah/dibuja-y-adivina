@@ -241,9 +241,7 @@ body.compact .sw{width:30px;height:30px}
 body.compact .tb{height:38px;min-width:38px}
 body.compact #watch{display:none!important}
 body.compact #game .chat{order:3;position:relative;z-index:1;height:auto;flex:none;min-height:0;box-shadow:3px 3px 0 var(--ink)}
-body.compact #game .msgs{height:128px}
-body.compact #game .chat.grow{flex:1 1 0;min-height:0}
-body.compact #game .chat.grow .msgs{height:auto;min-height:128px}
+body.compact #game .msgs{height:118px}
 body.compact.typing #game .msgs{height:74px}
 body.compact.typing #plCard,body.compact.typing .fxbar,body.compact.typing #myWord{display:none!important}
 body.compact .msgs{padding:8px 10px;font-size:15px}
@@ -398,9 +396,10 @@ const COLORS=['#1b1a17','#6b6b6b','#ff5a36','#ff9f1c','#ffd23f','#1f9d55','#7ed9
 const PCOL=['#ff5a36','#2b59ff','#1f9d55','#8e44ad','#ff9f1c','#00b4d8','#ff6fb5','#8b5a2b'];
 const $=s=>document.querySelector(s);
 const mqC=matchMedia('(max-width: 900px), (pointer: coarse)');
-function setVV(){setTimeout(fitSheet,0);const v=window.visualViewport;document.documentElement.style.setProperty('--vvh',(v?v.height:innerHeight)+'px');document.documentElement.style.setProperty('--vvt',(v?v.offsetTop:0)+'px');const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
+var vvPoll=null,kbGuess=false;
+function setVV(){setTimeout(fitSheet,0);if(kbGuess)return;const v=window.visualViewport;document.documentElement.style.setProperty('--vvh',(v?v.height:innerHeight)+'px');document.documentElement.style.setProperty('--vvt',(v?v.offsetTop:0)+'px');const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
 function fitSheet(){const sh=document.querySelector('#game .stagecol .sheet');if(!sh)return;if(!document.body.classList.contains('compact')||document.getElementById('game').hidden||matchMedia('(orientation: landscape)').matches){sh.style.width='';return}
-  const col=sh.parentElement,chat=document.querySelector('#game .chat');col.style.flex='';chat.classList.remove('grow');const others=[...col.children].filter(e=>e!==sh&&!e.hidden&&getComputedStyle(e).display!=='none').reduce((a,e)=>a+e.offsetHeight+6,0);const h=col.clientHeight-others-6,w=col.clientWidth;sh.style.width=Math.max(120,Math.min(w,h*4/3))+'px';if(h*4/3>w+8){col.style.flex='0 0 auto';chat.classList.add('grow')}}
+  const col=sh.parentElement,chat=document.querySelector('#game .chat');col.style.flex='';chat.classList.remove('grow');const others=[...col.children].filter(e=>e!==sh&&!e.hidden&&getComputedStyle(e).display!=='none').reduce((a,e)=>a+e.offsetHeight+6,0);const h=col.clientHeight-others-6,w=col.clientWidth;sh.style.width=Math.max(120,Math.min(w,h*4/3))+'px'}
 try{new ResizeObserver(()=>fitSheet()).observe(document.querySelector('#game .stagecol'))}catch(e){}
 function setCompact(){document.body.classList.toggle('compact',mqC.matches&&!document.body.classList.contains('tv'))}
 setVV();if(window.visualViewport){visualViewport.addEventListener('resize',setVV);visualViewport.addEventListener('scroll',setVV)}addEventListener('resize',setVV);
@@ -482,7 +481,10 @@ function addGot(name,mine){const box=$('#msgs'),p=document.createElement('p');p.
 function addLine(cls,who,text){const box=$('#msgs'),p=document.createElement('p');if(cls)p.className=cls;if(who){const b=document.createElement('b');b.textContent=who+':';b.style.color=cls==='priv'?'':'var(--ink)';p.append(b)}p.append(document.createTextNode(text));box.append(p);while(box.children.length>120)box.firstChild.remove();toBottom()}
 function toBottom(){const b=$('#msgs');b.scrollTop=b.scrollHeight;requestAnimationFrame(()=>{b.scrollTop=b.scrollHeight});setTimeout(()=>{b.scrollTop=b.scrollHeight},120)}
 try{new ResizeObserver(()=>{const b=document.getElementById('msgs');if(b)b.scrollTop=b.scrollHeight}).observe(document.getElementById('msgs'))}catch(e){}
-$('#say').addEventListener('focus',()=>{document.body.classList.add('typing');setTimeout(()=>{fitSheet();toBottom()},50);setTimeout(fitSheet,400)});$('#say').addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==$('#say')){document.body.classList.remove('typing');fitSheet()}},150)});
+$('#say').addEventListener('focus',()=>{document.body.classList.add('typing');const h0=window.visualViewport?visualViewport.height:innerHeight,i0=innerHeight;clearInterval(vvPoll);let n=0;
+  vvPoll=setInterval(()=>{n++;setVV();try{if(document.scrollingElement)document.scrollingElement.scrollTop=0;window.scrollTo(0,0)}catch(e){}
+    if(n===4&&document.body.classList.contains('compact')){const h1=window.visualViewport?visualViewport.height:innerHeight;if(Math.abs(h1-h0)<40&&Math.abs(innerHeight-i0)<40){kbGuess=true;document.documentElement.style.setProperty('--vvh',Math.round(i0*0.56)+'px');document.documentElement.style.setProperty('--vvt','0px');fitSheet()}}
+    if(n>12)clearInterval(vvPoll)},150);setTimeout(()=>{fitSheet();toBottom()},50)});$('#say').addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==$('#say')){document.body.classList.remove('typing');clearInterval(vvPoll);kbGuess=false;setVV();fitSheet()}},150)});
 $('#sendForm').addEventListener('submit',async e=>{e.preventDefault();const t=clean($('#say').value);if(!t)return;$('#say').value='';
   const playing=S.phase==='draw',guessed=(S.guessed||[]).includes(me);
   if(playing&&amDrawer()&&myWord&&norm(t).includes(norm(myWord))){addLine('warm','',T_('No vale escribir la palabra.'));return}
