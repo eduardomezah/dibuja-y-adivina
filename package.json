@@ -1,0 +1,9 @@
+{
+  "name": "dibuja-y-adivina",
+  "version": "1.0.0",
+  "description": "Dibujá y Adiviná: juego de dibujar y adivinar con amigos",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
