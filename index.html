@@ -329,6 +329,18 @@ body.compact.typing .quickbar{display:none!important}
 
 /* older TV browsers: no aspect-ratio support */
 
+
+.fxside{display:none}
+body.compact.typing:not(.drawing):not(.mine-turn) #game .stagecol{position:relative}
+body.compact.typing:not(.drawing):not(.mine-turn) .fxside{display:grid;position:absolute;top:0;bottom:0;width:74px;grid-template-columns:1fr 1fr;grid-auto-rows:34px;gap:4px;align-content:start;overflow-y:auto;z-index:3;scrollbar-width:none;padding:2px 0}
+body.compact.typing .fxside::-webkit-scrollbar{display:none}
+.fxside.l{left:0}.fxside.r{right:0}
+.fxside button{display:flex;align-items:center;justify-content:center;width:100%;height:34px;padding:0;border:2px solid var(--ink);border-radius:10px;background:var(--c,#fff);box-shadow:2px 2px 0 var(--ink)}
+.fxside button:active{transform:translate(2px,2px);box-shadow:none}
+.fxside svg{width:21px;height:21px}
+
+body.tv #game .chat{height:calc(100vh - 330px);min-height:260px;display:flex;flex-direction:column}
+body.tv #game .msgs{flex:1 1 auto;height:auto!important;min-height:0;max-height:none}
 </style>
 
 <div class="wrap">
@@ -419,7 +431,7 @@ body.compact.typing .quickbar{display:none!important}
     <div class="game">
       <div class="stagecol">
         <div id="myWord" class="myword" hidden><span id="myWordLbl">Tu palabra es</span><b id="myWordTxt"></b></div>
-        <div class="sheet"><canvas id="cv" width="1600" height="1200" aria-label="Hoja de dibujo"></canvas><div id="over" class="over" hidden></div><button id="clearFab" class="fab" type="button" hidden>Borrar todo</button></div>
+        <div id="fxL" class="fxside l" aria-label="Reacciones"></div><div id="fxR" class="fxside r" aria-label="Reacciones"></div><div class="sheet"><canvas id="cv" width="1600" height="1200" aria-label="Hoja de dibujo"></canvas><div id="over" class="over" hidden></div><button id="clearFab" class="fab" type="button" hidden>Borrar todo</button></div>
         <div id="tools" class="tools" hidden></div>
         <p id="watch" class="watch" hidden></p>
       </div>
@@ -467,8 +479,9 @@ new IntersectionObserver(es=>{const e=es[es.length-1],r=e.intersectionRect,full=
 function applyGuess(){const v=window.visualViewport,ih=innerHeight,kb=Math.min(Math.max(290,Math.round((screen.height||ih)*0.35)),380);document.documentElement.style.setProperty('--vvh',Math.max(260,Math.min(ih-kb,Math.round(ih*0.72)))+'px');document.documentElement.style.setProperty('--vvt',(v?v.offsetTop:0)+'px')}
 function setVV(){setTimeout(fitSheet,0);if(visClip){document.documentElement.style.setProperty('--vvh',visH+'px');document.documentElement.style.setProperty('--vvt',visTop+'px');try{window.scrollTo(0,0)}catch(e){}return}if(kbGuess){const hh=window.visualViewport?visualViewport.height:innerHeight;if(hh<kbH0-60||innerHeight<kbH0-60)kbGuess=false;else{applyGuess();return}}
   if(document.body.classList.contains('typing')&&!visClip&&kbH0){const hh=window.visualViewport?visualViewport.height:innerHeight;if(hh<kbH0-60)kbSeen=true;else if(kbSeen){kbSeen=false;try{$('#say').blur()}catch(e){}document.body.classList.remove('typing')}}const v=window.visualViewport;document.documentElement.style.setProperty('--vvh',(v?v.height:innerHeight)+'px');document.documentElement.style.setProperty('--vvt',(v?v.offsetTop:0)+'px');const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
+const SIDEW=74;
 function fitSheet(){const sh=document.querySelector('#game .stagecol .sheet');if(!sh)return;if(!document.body.classList.contains('compact')||document.getElementById('game').hidden||(matchMedia('(orientation: landscape)').matches&&!document.body.classList.contains('typing'))){sh.style.width='';return}
-  const col=sh.parentElement,chat=document.querySelector('#game .chat');col.style.flex='';chat.classList.remove('grow');const others=[...col.children].filter(e=>e!==sh&&!e.hidden&&getComputedStyle(e).display!=='none').reduce((a,e)=>a+e.offsetHeight+6,0);const h=col.clientHeight-others-6,w=col.clientWidth;const sw=Math.max(120,Math.min(w,h*4/3));sh.style.width=sw+'px';if(!document.body.classList.contains('typing')&&h-sw*3/4>2){col.style.flex='0 0 auto';chat.classList.add('grow')}}
+  const col=sh.parentElement,chat=document.querySelector('#game .chat');col.style.flex='';chat.classList.remove('grow');const others=[...col.children].filter(e=>e!==sh&&!e.hidden&&!e.classList.contains('fxside')&&getComputedStyle(e).display!=='none').reduce((a,e)=>a+e.offsetHeight+6,0);const typ=document.body.classList.contains('typing')&&!document.body.classList.contains('drawing');const h=col.clientHeight-others-6,w=col.clientWidth-(typ?2*(SIDEW+6):0);const sw=Math.max(120,Math.min(w,h*4/3));sh.style.width=sw+'px';if(!document.body.classList.contains('typing')&&h-sw*3/4>2){col.style.flex='0 0 auto';chat.classList.add('grow')}}
 try{new ResizeObserver(()=>fitSheet()).observe(document.querySelector('#game .stagecol'))}catch(e){}
 function setCompact(){document.body.classList.toggle('compact',mqC.matches&&!document.body.classList.contains('tv'))}
 setVV();if(window.visualViewport){visualViewport.addEventListener('resize',setVV);visualViewport.addEventListener('scroll',setVV)}addEventListener('resize',setVV);
@@ -556,7 +569,7 @@ $('#say').addEventListener('focus',()=>{preKb();setTimeout(()=>{try{window.scrol
   vvPoll=setInterval(()=>{n++;setVV();try{if(document.scrollingElement)document.scrollingElement.scrollTop=0;window.scrollTo(0,0)}catch(e){}
     if(false){const h1=window.visualViewport?visualViewport.height:innerHeight;if(Math.abs(h1-h0)<40&&Math.abs(innerHeight-i0)<40){kbGuess=true;applyGuess();fitSheet()}}
     if(n>20)clearInterval(vvPoll)},150);setTimeout(()=>{fitSheet();toBottom()},50)});$('#say').addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==$('#say')){document.body.classList.remove('typing');clearInterval(vvPoll);kbGuess=false;setVV();fitSheet()}},150)});
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#sendForm'))return;if(kbGuess&&document.activeElement===$('#say'))$('#say').blur();else if(document.body.classList.contains('typing')&&document.activeElement!==$('#say')){document.body.classList.remove('typing');clearInterval(vvPoll);kbGuess=false;setVV();fitSheet()}},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#sendForm'))return;if(e.target.closest('.fxside')){e.preventDefault();return};if(kbGuess&&document.activeElement===$('#say'))$('#say').blur();else if(document.body.classList.contains('typing')&&document.activeElement!==$('#say')){document.body.classList.remove('typing');clearInterval(vvPoll);kbGuess=false;setVV();fitSheet()}},true);
 $('#sendForm button').addEventListener('pointerdown',e=>{if(document.activeElement===$('#say'))e.preventDefault()});
 $('#sendForm').addEventListener('submit',async e=>{e.preventDefault();const t=clean($('#say').value);if(!t)return;$('#say').value='';
   const playing=S.phase==='draw',guessed=(S.guessed||[]).includes(me);
@@ -651,7 +664,7 @@ const ALT={pedo:['pedo1','pedo2'],fiu:['fiu1','fiu2']},altI={};
 const FX=[['amor','Amor','#ff4f8b'],['fa3','Fa','#e0218a'],['nenemalo','Nene malo','#d62828'],['mj','Ji ji','#5b6cff'],['pum','Pum','#0f9d8a'],['labio','Mmm','#7b2cbf'],['que','¿Qué?','#f08c00'],['gato1','Miau','#ff7a59'],['gato2','Michi','#2b9bff'],['gato3','Gatito','#1f9d55'],['sus','Sus','#d62828'],['wow','Wow','#ff4f8b'],['muu','Muu','#8d6e63'],['uy','Uy','#6c5ce7'],['toc','Toc','#1f9d55'],['uf','Uf','#607d8b'],['bonk','Bonk','#ff9f1c'],['pop','Pop','#2b9bff'],['fiu','Fiu','#00a8a8'],['ping','Ping','#5865f2'],['pedo','Pedo','#7cb342'],['pina','Piña','#e53935'],['bah','Bah','#9e9e9e'],['cuac','Cuac','#f4b400'],['boom','Boom','#3a3a3a']];let lastFx=0;
 const QUICK=["¡Jajaja!", "¿Qué es eso?", "¡Casi!", "¡Qué arte!", "Más grande", "¡No se entiende nada!", "¡Dale que se termina!"];var lastQ=0;
 function renderQuick(){const e=$('#quickBar');if(!e||e.children.length)return;QUICK.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=T_(q);b.onclick=()=>{if(Date.now()-lastQ<1200)return;lastQ=Date.now();const i=$('#say'),old=i.value;i.value=T_(q);try{$('#sendForm').requestSubmit()}catch(er){$('#sendForm').dispatchEvent(new Event('submit',{cancelable:true}))}i.value=old};e.append(b)})}
-function renderFx(){renderQuick();const e=$('#fxBar');e.innerHTML='';FX.forEach(([k,l,c])=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.innerHTML=ICO[k];b.setAttribute('aria-label',T_(l));b.title=T_(l);b.onclick=()=>{unlock();if(Date.now()-lastFx<150)return;lastFx=Date.now();const v=ALT[k]?(altI[k]=((altI[k]||0)+1)%ALT[k].length):0;playFx(k,myName||'',v);send('buzz',{k,v})};e.append(b)})}
+function renderFx(){renderQuick();const e=$('#fxBar');e.innerHTML='';const sl=$('#fxL'),sr=$('#fxR');if(sl)sl.innerHTML='';if(sr)sr.innerHTML='';FX.forEach(([k,l,c])=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.innerHTML=ICO[k];b.setAttribute('aria-label',T_(l));b.title=T_(l);b.onclick=()=>{unlock();if(Date.now()-lastFx<150)return;lastFx=Date.now();const v=ALT[k]?(altI[k]=((altI[k]||0)+1)%ALT[k].length):0;playFx(k,myName||'',v);send('buzz',{k,v})};e.append(b);if(sl&&sr){const c=b.cloneNode(true);c.onclick=b.onclick;c.tabIndex=-1;(FX.findIndex(f=>f[0]===k)<Math.ceil(FX.length/2)?sl:sr).append(c)}})}
 function tone(type,f,t,dur,vol,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}
 function noise(t,dur,vol){const n=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;s.buffer=n;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start(t)}
 function sfx(k){try{if(!ac)return;const t=ac.currentTime;
