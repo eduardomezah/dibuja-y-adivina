@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffd23f"><meta name="description" content="Dibujá y Adiviná: uno dibuja, los demás adivinan en el chat. Jugá con amigos desde el celular."><link rel="icon" href="icon.svg"><style>html,body{margin:0}img{max-width:100%}</style><script src="claude-shim.js"></script></head><body><title>Dibujá y Adiviná</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffd23f"><meta name="description" content="Dibujá y Ganá: uno dibuja, los demás adivinan en el chat. Jugá con amigos desde el celular."><link rel="icon" href="icon.svg"><style>html,body{margin:0}img{max-width:100%}</style><script src="claude-shim.js"></script></head><body><title>Dibujá y Ganá</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -438,7 +438,7 @@ body.endpage #results > h2{font-size:34px!important;text-align:center;margin-bot
   <section id="welcome" class="welcome">
     <div class="langs" role="group" aria-label="Idioma"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="pt">Português</button></div>
     <svg class="scrib" viewBox="0 0 520 120" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 95C60 40 95 30 120 70S170 105 190 60" stroke="#2b59ff" stroke-width="9"/><path d="M240 30L300 100M300 30L240 100" stroke="#ff5a36" stroke-width="9"/><path d="M350 95L385 25L420 95Z" stroke="#1f9d55" stroke-width="9"/><path d="M470 60m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0" stroke="#1b1a17" stroke-width="9"/></svg>
-    <h1>Dibujá <span>y Adiviná</span></h1>
+    <h1>Dibujá <span>y Ganá</span></h1>
     <p>El juego para dibujar con amigos desde el celular.</p>
     <button id="playBtn" class="btn" type="button">Jugar</button>
     <div id="resumeRow" class="row" style="justify-content:center;gap:10px" hidden><button id="editBtn" class="btn alt" type="button" style="font-size:20px;padding:12px 28px;flex:0 0 auto">Menú</button><button id="newSess" class="btn alt" type="button" style="font-size:20px;padding:12px 28px;flex:0 0 auto">Nueva sesión</button></div>
@@ -461,7 +461,7 @@ body.endpage #results > h2{font-size:34px!important;text-align:center;margin-bot
   </section>
   <section id="lobby" class="lobby" hidden>
     <div>
-      <h1>Dibujá y Adiviná</h1>
+      <h1>Dibujá y Ganá</h1>
       <p class="lead">Uno dibuja, los demás escriben en el chat. Cuanto antes adivinás, más puntos.</p>
       <div class="card panel">
         <div id="results" class="results" hidden>
@@ -526,7 +526,7 @@ body.endpage #results > h2{font-size:34px!important;text-align:center;margin-bot
 
   <section id="game" hidden>
     <div class="bar">
-      <div class="ttl"><h2>Dibujá y Adiviná</h2><button id="tvOff2" class="tb tvonly" type="button" style="height:32px;font-size:13px;margin:4px 0">Salir de la tele</button><span id="codeBar" class="lvl" style="margin-right:6px"></span><div class="meta"><span id="roundTxt"></span><span id="lvl"></span><button id="quitBtn" type="button" class="quit notv">Salir</button><button type="button" class="lockbtn mini notv">🔓</button><span id="quitAsk" class="quit" hidden>¿Salir? <button id="quitYes" type="button">Sí</button> <button id="quitNo" type="button">No</button></span></div></div>
+      <div class="ttl"><h2>Dibujá y Ganá</h2><button id="tvOff2" class="tb tvonly" type="button" style="height:32px;font-size:13px;margin:4px 0">Salir de la tele</button><span id="codeBar" class="lvl" style="margin-right:6px"></span><div class="meta"><span id="roundTxt"></span><span id="lvl"></span><button id="quitBtn" type="button" class="quit notv">Salir</button><button type="button" class="lockbtn mini notv">🔓</button><span id="quitAsk" class="quit" hidden>¿Salir? <button id="quitYes" type="button">Sí</button> <button id="quitNo" type="button">No</button></span></div></div>
       <div class="mid"><div id="hint" class="hint"></div></div>
       <div class="timer"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle id="ring" cx="29" cy="29" r="20" fill="none" stroke="#ff5a36" stroke-width="8" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="secs">–</b></div>
     </div>
@@ -797,7 +797,7 @@ function fxExplode(k){const bs=document.querySelectorAll('#fxBar button[data-k="
 
 function fireworks(who){const cf=$('#confetti');if(!cf)return;for(let i=0;i<60;i++){const q=document.createElement('i');q.style.left=Math.random()*100+'%';q.style.background=COLORS[2+(i%9)];q.style.setProperty('--dx',(Math.random()*160-80)+'px');q.style.setProperty('--r',(Math.random()*900-450)+'deg');q.style.animationDuration=(2.2+Math.random()*2)+'s';q.style.animationDelay=(Math.random()*.6)+'s';cf.append(q);setTimeout(()=>q.remove(),5200)}try{if(ac)sfx('fuegos')}catch(e){}if(who)addLine('fxm','',who+T_(' tiró fuegos artificiales 🎆'))}
 let fwLast=0;
-function shareResults(){const top=Object.entries(S.scores||{}).sort((a,b)=>rankCmp(a[0],b[0]));const M=['🥇','🥈','🥉'];let t='🎨 '+T_('Dibujá y Adiviná')+' · '+T_('Resultados')+'\n'+top.map((e,i)=>(M[i]||(i+1)+'.')+' '+nameOf(e[0])+' · '+e[1]+T_(' pts')).join('\n');const url='https://dibuja-y-adivina.onrender.com';t+='\n\n'+T_('¡Jugá con nosotros!')+' '+url;
+function shareResults(){const top=Object.entries(S.scores||{}).sort((a,b)=>rankCmp(a[0],b[0]));const M=['🥇','🥈','🥉'];let t='🎨 '+T_('Dibujá y Ganá')+' · '+T_('Resultados')+'\n'+top.map((e,i)=>(M[i]||(i+1)+'.')+' '+nameOf(e[0])+' · '+e[1]+T_(' pts')).join('\n');const url='https://dibuja-y-adivina.onrender.com';t+='\n\n'+T_('¡Jugá con nosotros!')+' '+url;
   const done=m=>{try{toast(m)}catch(e){}};
   if(navigator.share){navigator.share({text:t}).catch(()=>{try{navigator.clipboard.writeText(t).then(()=>done(T_('Resultados copiados')))}catch(e){}});return}
   try{navigator.clipboard.writeText(t).then(()=>done(T_('Resultados copiados: pegalos donde quieras')),()=>fallbackCopy(t))}catch(e){fallbackCopy(t)}}
@@ -902,7 +902,7 @@ async function makeCard(it){try{await document.fonts.load('700 90px Fredoka');aw
  const W2=1080,H2=1920,c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d');const F='Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif',N='Nunito,system-ui,sans-serif';
  x.fillStyle='#ffd23f';x.fillRect(0,0,W2,H2);x.fillStyle='rgba(27,26,23,.07)';for(let yy=30;yy<H2;yy+=60)for(let xx=(yy/60%2)*30+30;xx<W2;xx+=60){x.beginPath();x.arc(xx,yy,5,0,7);x.fill()}
  // title
- x.font='700 110px '+F;const P=[[T_('Dibujá')+' ','#1b1a17'],['y ','#1b1a17'],[T_('Adiviná'),'#ff5a36']];let tw=P.reduce((a2,q)=>a2+x.measureText(q[0]).width,0),sc2=Math.min(1,(W2-100)/tw);x.save();x.translate(W2/2,215);x.scale(sc2,sc2);x.textAlign='left';let cx2=-tw/2;P.forEach(q=>{x.fillStyle=q[1];x.fillText(q[0],cx2,0);cx2+=x.measureText(q[0]).width});x.restore();x.textAlign='center';
+ x.font='700 110px '+F;const P=[[T_('Dibujá')+' ','#1b1a17'],['y ','#1b1a17'],[T_('Ganá'),'#ff5a36']];let tw=P.reduce((a2,q)=>a2+x.measureText(q[0]).width,0),sc2=Math.min(1,(W2-100)/tw);x.save();x.translate(W2/2,215);x.scale(sc2,sc2);x.textAlign='left';let cx2=-tw/2;P.forEach(q=>{x.fillStyle=q[1];x.fillText(q[0],cx2,0);cx2+=x.measureText(q[0]).width});x.restore();x.textAlign='center';
  // hook
  x.font='800 62px '+N;x.fillStyle='#1b1a17';const hook=(typeof LANG!=='undefined'&&LANG==='en')?'What did '+it.artist+' draw? 🤔':(typeof LANG!=='undefined'&&LANG==='pt')?'O que '+it.artist+' desenhou? 🤔':'¿Qué dibujó '+it.artist+'? 🤔';let fs=62;while(x.measureText(hook).width>W2-120&&fs>36){fs-=2;x.font='800 '+fs+'px '+N}x.fillText(hook,W2/2,345);
  // card with drawing
@@ -1037,7 +1037,7 @@ $('#stepPerfil').addEventListener('submit',e=>{e.preventDefault();unlock();if(!c
 $('#rounds').onchange=render;
 var cfgTs={r:0,t:0,l:0,p:0,nm:0},privRoom=false,roomName='';function shareCfg(f){cfgTs[f]=Date.now();if(room)room.presence({cfg:{r:+$('#rounds').value,t:+$('#time').value,l:+$('#lvlSel').value,p:privRoom?1:0,nm:roomName,ts:{...cfgTs}}}).catch(()=>{});render()}
 function setRoomName(v,who){v=clean(String(v||'')).slice(0,24);if(v===roomName)return;roomName=v;salaPubSig='';if(who!==null)addLine('sys','',(who?who+': ':'')+(v?T_('la sala se llama «')+v+'».':T_('la sala ya no tiene nombre.')));renderRoomName()}
-function renderRoomName(){const t=$('#roomNameTxt');if(t){t.textContent=roomName||'';t.hidden=!roomName}const i=$('#roomNameIn');if(i&&document.activeElement!==i)i.value=roomName;const g=$('#game .ttl h2');if(g)g.textContent=roomName||T_('Dibujá y Adiviná')}
+function renderRoomName(){const t=$('#roomNameTxt');if(t){t.textContent=roomName||'';t.hidden=!roomName}const i=$('#roomNameIn');if(i&&document.activeElement!==i)i.value=roomName;const g=$('#game .ttl h2');if(g)g.textContent=roomName||T_('Dibujá y Ganá')}
 function setPriv(v,who){if(privRoom===v)return;privRoom=v;addLine('sys','',(who?who+': ':'')+(v?T_('la sala ahora es privada 🔒 (no aparece en la lista de salas).'):T_('la sala ahora es pública 🔓 (aparece en la lista de salas).')));if(v&&dbx&&code){try{dbx.doc('salas/'+code).delete().catch(()=>{})}catch(e){}}else{salaPubSig=''}renderLock()}
 function togglePriv(){unlock();setPriv(!privRoom,myName||'');shareCfg('p')}
 function renderLock(){document.querySelectorAll('.lockbtn').forEach(b=>{b.textContent=privRoom?'🔒 '+T_('Sala privada'):'🔓 '+T_('Sala pública');b.setAttribute('aria-pressed',privRoom);b.title=privRoom?T_('Tocá para hacerla pública'):T_('Tocá para hacerla privada')})}
