@@ -432,6 +432,32 @@ body.endpage #results > h2{font-size:34px!important;text-align:center;margin-bot
 .roomname{font:700 24px Fredoka,sans-serif;line-height:1.1;margin-bottom:2px;word-break:break-word}
 .salanm{display:block;font-weight:900;color:var(--ink);font-size:15px}
 .wipe{justify-self:center;display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font:800 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+
+.hint.word{gap:10px;background:var(--ink);color:#fff;border-radius:16px;padding:6px 18px 8px;box-shadow:4px 4px 0 #ff5a36;letter-spacing:normal;text-transform:none;align-items:baseline}
+.hint.word small{font:800 15px Nunito,sans-serif;color:#ffd23f;text-transform:none;letter-spacing:0}
+.hint.word b{font:700 clamp(24px,3.4vw,40px) Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.05em;line-height:1.05}
+body.compact #game .hint.word{padding:3px 12px 5px;box-shadow:3px 3px 0 #ff5a36}
+body.compact #game .hint.word b{font-size:22px}
+body.compact #game .hint.word small{font-size:12px}
+.meta>*{align-self:flex-start}
+#game .meta .lockbtn.mini{margin:2px 0 0}
+.fxcard{padding:10px 8px 6px;align-self:start}
+.fxcard h3{margin:0 4px 6px;font:800 14px Nunito,sans-serif;color:var(--mute)}
+.fxcard #fxBar{border-top:0;padding:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.fxcard #fxBar button{height:auto;aspect-ratio:1;padding:0;justify-content:center}
+.fxcard #fxBar svg{width:70%;height:70%}
+body.fxleft #game .game{grid-template-columns:clamp(230px,20vw,330px) minmax(0,1fr) clamp(260px,23vw,340px);gap:18px}
+body.fxleft .wrap{max-width:1760px}
+body.fxleft #game .meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px}
+body.fxleft #game .meta>*{align-self:center}
+body.fxleft #game .bar{margin-bottom:10px}
+body.fxleft #game .side{display:flex;flex-direction:column;gap:14px;height:calc(100svh - var(--gtop,150px) - 26px);min-height:360px;position:sticky;top:10px}
+body.fxleft #game .side>.card:not(.chat){flex:none}
+body.fxleft #game .side #plCard{max-height:40%;overflow-y:auto}
+body.fxleft #game .chat{flex:1 1 0;height:auto;min-height:220px}
+
+body.endpage #lobby.lobby{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto}
+body.endpage #lobby .demo{display:none!important}
 </style>
 
 <div class="wrap">
@@ -531,6 +557,7 @@ body.endpage #results > h2{font-size:34px!important;text-align:center;margin-bot
       <div class="timer"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle id="ring" cx="29" cy="29" r="20" fill="none" stroke="#ff5a36" stroke-width="8" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="secs">–</b></div>
     </div>
     <div class="game">
+      <div class="card fxcard" id="fxCard" hidden><h3 id="fxCardH">Reacciones</h3></div>
       <div class="stagecol">
         <div id="myWord" class="myword" hidden><span id="myWordLbl">Tu palabra es</span><b id="myWordTxt"></b></div>
         <div id="fxL" class="fxside l" aria-label="Reacciones"></div><div id="fxR" class="fxside r" aria-label="Reacciones"></div><div class="sheet"><canvas id="cv" width="1600" height="1200" aria-label="Hoja de dibujo"></canvas><div id="over" class="over" hidden></div><button id="clearFab" class="fab" type="button" hidden>Borrar todo</button></div>
@@ -994,8 +1021,12 @@ function renderLobby(){
   else $('#startBtn').textContent=T_('Empezar partida')}
 function renderBest(){const box=$('#endBest');if(!box)return;const best=gallery.slice().sort((a,b)=>(b.sc||0)-(a.sc||0))[0];const sig=best?best.key:'none';if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.innerHTML='';const h=document.createElement('h3');h.textContent=T_('Mejor dibujo');box.append(h);if(!best){const p=document.createElement('p');p.className='muted';p.textContent=T_('No hubo dibujos esta vez.');box.append(p);return}const im=document.createElement('img');im.src=best.url;im.alt=T_('Dibujo de ')+best.word;const w=document.createElement('div');w.className='bw';w.textContent='«'+best.word+'»';const a=document.createElement('div');a.className='ba';a.textContent=T_('por ')+best.artist;box.append(im,w,a)}
 var chatHome=null,chatNext=null;
-var chatEl=null;function placeChat(){const ch=chatEl||(chatEl=document.querySelector('#game .chat'));const slot=$('#endChat');if(!ch||!slot)return;if(!chatHome){chatHome=ch.parentNode;chatNext=ch.nextSibling}const atEnd=S.phase==='end'&&!$('#results').hidden;document.body.classList.toggle('endpage',atEnd);const fb=$('#fxBar'),fs=$('#endFx');if(fb&&fs){if(!fxHome){fxHome=fb.parentNode;fxNext=fb.nextSibling}if(atEnd&&fb.parentNode!==fs){fs.append(fb);renderFx()}else if(!atEnd&&fb.parentNode===fs){fxHome.insertBefore(fb,fxNext&&fxNext.parentNode===fxHome?fxNext:null);renderFx()}}if(atEnd&&ch.parentNode!==slot){slot.append(ch);renderFx();try{toBottom()}catch(e){}}else if(!atEnd&&ch.parentNode===slot){chatHome.insertBefore(ch,chatNext&&chatNext.parentNode===chatHome?chatNext:null)}}
+var chatEl=null;function placeChat(){const ch=chatEl||(chatEl=document.querySelector('#game .chat'));const slot=$('#endChat');if(!ch||!slot)return;if(!chatHome){chatHome=ch.parentNode;chatNext=ch.nextSibling}const atEnd=S.phase==='end'&&!$('#results').hidden;document.body.classList.toggle('endpage',atEnd);const fb=$('#fxBar'),fs=$('#endFx');if(fb&&fs){if(!fxHome){fxHome=fb.parentNode;fxNext=fb.nextSibling}if(atEnd&&fb.parentNode!==fs){fs.append(fb);renderFx()}else if(!atEnd&&fb.parentNode===fs){fxHome.insertBefore(fb,fxNext&&fxNext.parentNode===fxHome?fxNext:null);placeFx();renderFx()}else if(!atEnd)placeFx()}if(atEnd&&ch.parentNode!==slot){slot.append(ch);renderFx();try{toBottom()}catch(e){}}else if(!atEnd&&ch.parentNode===slot){chatHome.insertBefore(ch,chatNext&&chatNext.parentNode===chatHome?chatNext:null)}}
 let fxHome=null,fxNext=null;
+const mqW=matchMedia('(min-width: 1000px)');
+function fxWide(){const c=document.body.classList;return mqW.matches&&!c.contains('compact')&&!c.contains('tv')}
+function placeFx(){const fb=$('#fxBar'),card=$('#fxCard');if(!fb||!card||document.body.classList.contains('endpage'))return;const wide=fxWide();const ch=chatEl||document.querySelector('#game .chat');const p=wide?card:ch;if(!p)return;const nx=wide?null:ch.querySelector('#sendForm');if(fb.parentNode!==p){p.insertBefore(fb,nx);renderFx()}card.hidden=!wide;if(wide){const sd=document.querySelector('#game .side');if(sd){const t=sd.getBoundingClientRect().top+scrollY;if(t>0)document.documentElement.style.setProperty('--gtop',Math.round(Math.min(t,260))+'px')}}document.body.classList.toggle('fxleft',wide);const h=$('#fxCardH');if(h)h.textContent=T_('Reacciones')}
+addEventListener('resize',()=>{try{placeFx()}catch(e){}});
 let lastRank=null,lastRankGid='',rankSig='',lastSc={};
 function checkOvertakes(){if(!active()&&S.phase!=='end')return;const sc=S.scores||{},sig=JSON.stringify(sc);if(sig===rankSig)return;rankSig=sig;const rank=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
   if(lastRankGid!==S.gid||!lastRank){lastRank=rank;lastRankGid=S.gid;lastSc={...sc};return}const msgs=[];
@@ -1008,7 +1039,7 @@ function renderGame(){setTimeout(fitSheet,0);checkOvertakes();if(zKey!==keyOf(S)
   $('#roundTxt').textContent=solo?T_('Modo práctica'):T_('Ronda ')+S.round+T_(' de ')+S.rounds;
   $('#lvl').textContent=solo?T_('Práctica'):T_('Nivel ')+LVN(lv);
   const h=$('#hint');h.innerHTML='';h.className='hint';
-  if(amDrawer()&&myWord&&S.phase!=='choose'){h.className='hint word';h.textContent=myWord}
+  if(amDrawer()&&myWord&&S.phase!=='choose'){h.className='hint word';const s0=document.createElement('small');s0.textContent=T_('Dibujá');const b0=document.createElement('b');b0.textContent=myWord;h.append(s0,b0)}
   else if(S.phase==='draw'&&Array.isArray(S.hint)){S.hint.slice(0,40).forEach(ch=>{const s=document.createElement('span');if(ch===' ')s.className='gap';else s.textContent=ch==='_'?'':String(ch).slice(0,1);h.append(s)});const n=document.createElement('small');n.className='cnt';const parts=S.hint.join('').split(' ').map(x=>x.length);n.textContent=(parts.length>1?parts.join(' + ')+' = '+parts.reduce((x,y)=>x+y,0):parts[0])+T_(' letras');h.append(n)}
   else if(S.phase==='reveal'){h.className='hint word';h.textContent=clean(S.word)}
   const ov=$('#over');ov.innerHTML='';ov.hidden=true;ov.className='over';
@@ -1018,7 +1049,7 @@ function renderGame(){setTimeout(fitSheet,0);checkOvertakes();if(zKey!==keyOf(S)
     if(amDrawer()){const t=document.createElement('h3');t.textContent=T_('Elegí qué vas a dibujar');const c=document.createElement('div');c.className='choices';choices.forEach(w=>{const b=document.createElement('button');b.className='btn';b.textContent=w;b.onclick=()=>pick(w);c.append(b)});const n=document.createElement('p');n.className='muted';n.textContent=T_('Si no elegís, se elige sola.');ov.append(t,c,n)}
     else{const t=document.createElement('h3');t.textContent=nameOf(S.drawer)+T_(' está eligiendo una palabra…');ov.append(t)}}
   if(S.phase==='reveal'){ov.hidden=false;ov.className='over rev';const t=document.createElement('h3');t.textContent=T_('La palabra era');const b=document.createElement('div');b.className='big';b.textContent=clean(S.word);const n=document.createElement('p'),gn=(S.guessed||[]).length;n.textContent=gn?(gn===1?T_('1 persona adivinó'):gn+T_(' personas adivinaron')):T_('¡Buen intento! Esta vez nadie la sacó.');ov.append(t,b,n)}
-  const drawing=canDraw();document.body.classList.toggle('mine-turn',S.drawer===me&&(S.phase==='choose'||S.phase==='draw'));if(document.body.classList.contains('drawing')!==drawing)setTimeout(fitSheet,0);document.body.classList.toggle('drawing',drawing);if(drawing&&document.activeElement===$('#say'))$('#say').blur();document.body.classList.toggle('revealing',S.phase==='reveal');$('#clearFab').hidden=!drawing;$('#clearFab').textContent=T_('Borrar todo');const mw=$('#myWord');mw.hidden=!(amDrawer()&&myWord&&S.phase==='draw');$('#myWordLbl').textContent=T_('Tu palabra es');$('#myWordTxt').textContent=myWord;$('#tools').hidden=!drawing;if(drawing)renderTools();
+  const drawing=canDraw();document.body.classList.toggle('mine-turn',S.drawer===me&&(S.phase==='choose'||S.phase==='draw'));if(document.body.classList.contains('drawing')!==drawing)setTimeout(fitSheet,0);document.body.classList.toggle('drawing',drawing);if(drawing&&document.activeElement===$('#say'))$('#say').blur();document.body.classList.toggle('revealing',S.phase==='reveal');$('#clearFab').hidden=!drawing;$('#clearFab').textContent=T_('Borrar todo');const mw=$('#myWord');mw.hidden=true;$('#myWordLbl').textContent=T_('Tu palabra es');$('#myWordTxt').textContent=myWord;$('#tools').hidden=!drawing;if(drawing)renderTools();
   const wt=$('#watch');wt.hidden=drawing||S.phase!=='draw';wt.textContent=(S.guessed||[]).includes(me)?T_('¡Ya adivinaste! Ahora solo te leen los que también adivinaron.'):T_('Mirá el dibujo y escribí tu respuesta en el chat.');
   $('#say').placeholder=amDrawer()&&S.phase==='draw'?T_('Chat (sin decir la palabra)'):T_('Escribí tu respuesta…');
   const ul=$('#players');ul.innerHTML='';
