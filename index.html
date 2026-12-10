@@ -45,7 +45,7 @@ label{font-weight:800}
 .avpick{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer}
 .avpick .prev{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--soft) center/cover;display:grid;place-items:center;font:700 13px Nunito,sans-serif;flex:none}
 .mount{position:relative;height:170px;border-radius:15px;overflow:hidden;background:linear-gradient(#8fd3ff,#e8f7ff)}
-.mount svg{position:absolute;inset:0;width:100%;height:100%}
+.mount svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .climber{position:absolute;transform:translate(-50%,-100%);transition:left .9s cubic-bezier(.3,1.4,.5,1),top .9s cubic-bezier(.3,1.4,.5,1);display:grid;justify-items:center;z-index:1}
 .climber .dot{width:30px;height:30px;box-shadow:2px 2px 0 var(--ink)}
 .climber small{font:800 11px Nunito,sans-serif;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:0 4px;margin-top:-2px;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
@@ -57,8 +57,8 @@ label{font-weight:800}
 .pod b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .pod .blk{width:100%;border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;display:grid;place-items:center;font:700 30px Fredoka,sans-serif;color:#fff}
 body:not(.tv) .tvonly{display:none!important}
-body.tv.revealing #game .stagecol .sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*4/3));max-width:none;z-index:20;border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--ink)}
-body.tv.revealing .over.rev{inset:auto 0 0 0;padding:8px 14px;border-radius:0;border-width:3px 0 0;background:rgba(255,255,255,.88);display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap}
+body.tv.revealing #game .stagecol .sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100vh*4/3);max-width:100vw;z-index:20;border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--ink)}
+body.tv.revealing .over.rev{top:auto;right:0;bottom:0;left:0;padding:8px 14px;border-radius:0;border-width:3px 0 0;background:rgba(255,255,255,.88);display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap}
 body.tv.revealing .over.rev .big{font-size:60px}
 body.tv.revealing .over.rev h3{font-size:28px}
 body.tv .tvonly{display:inline-flex}
@@ -74,7 +74,7 @@ body.tv .timer b{font-size:28px}
 body.tv .msgs{font-size:20px}
 body.tv .chat{height:calc(100vh - 470px);min-height:200px}
 body.tv .pl .nm,body.tv .pl .sc{font-size:20px}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:8}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px}
 @media(prefers-reduced-motion:no-preference){.pod .col{animation:podrise .7s ease-out both}.pod .col.first{animation-delay:.5s}.pod .col.third{animation-delay:.25s}@keyframes podrise{from{opacity:0;transform:translateY(40px)}}.confetti i{animation:fall linear forwards}@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
@@ -164,15 +164,15 @@ body.tv .pl .nm,body.tv .pl .sc{font-size:20px}
 .timer.warn #ring{stroke:#ff9f1c}
 .timer{position:relative;width:58px;height:58px;flex:none}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
-.timer b{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.timer b{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font:700 20px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
 .game{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
 .stagecol{display:grid;gap:12px}
 .sheet{position:relative;width:100%;aspect-ratio:4/3;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
 .game .sheet{max-width:calc((100svh - 230px)*4/3);margin:0 auto}
-.sheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;text-align:center;background:rgba(255,255,255,.93);font-weight:800}
+.sheet canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none;display:block}
+.over{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;text-align:center;background:rgba(255,255,255,.93);font-weight:800}
 .over h3{font-size:clamp(20px,3vw,30px)}
-.over.rev{inset:auto 12px 12px 12px;padding:10px 14px;gap:2px;border:3px solid var(--ink);border-radius:14px;background:rgba(255,255,255,.95)}
+.over.rev{top:auto;right:12px;bottom:12px;left:12px;padding:10px 14px;gap:2px;border:3px solid var(--ink);border-radius:14px;background:rgba(255,255,255,.95)}
 .over.rev .big{font-size:clamp(24px,4vw,36px)}
 .over .big{font:700 clamp(30px,5vw,48px) Fredoka,sans-serif;text-transform:uppercase;color:var(--coral)}
 .choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -211,10 +211,10 @@ body.tv .pl .nm,body.tv .pl .sc{font-size:20px}
 .fxbar button{flex:none;display:flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;background:var(--c,#fff);color:#fff;padding:0 10px 0 6px;height:36px;font:800 13px Nunito,sans-serif;box-shadow:2px 2px 0 var(--ink)}
 .fxbar button:active{transform:translate(2px,2px);box-shadow:none}
 .fxbar svg{width:20px;height:20px;flex:none}
-.fxl{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:15px;z-index:3}
+.fxl{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;border-radius:15px;z-index:3}
 .fxl span{position:absolute;bottom:-30px}
 .fxl svg{width:28px;height:28px}
-.fxl .big{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(28px,6vw,46px) Fredoka,sans-serif;color:var(--coral);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.fxl .big{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font:700 clamp(28px,6vw,46px) Fredoka,sans-serif;color:var(--coral);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .fxl.alarm{animation:flash .25s steps(2) 4}
 @keyframes flash{50%{background:rgba(255,40,40,.35)}}
 @media(prefers-reduced-motion:no-preference){.buzz{animation:buzz .07s linear 8}@keyframes buzz{25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-4px,-2px)}}.fxl span{animation:rise var(--d,1.6s) ease-out forwards}@keyframes rise{to{transform:translate(var(--x,0),-260px) rotate(var(--r,0));opacity:0}}.fxl .big{animation:pop2 1.1s ease-out forwards}@keyframes pop2{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}}
@@ -314,7 +314,7 @@ body.compact #game .cnt{font-size:12px;margin-left:4px;padding:1px 7px}
 .quickbar+.fxbar{border-top:0}
 body.compact.typing .quickbar{display:none!important}
 #game .sheet{position:relative}
-.sfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.sfx{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:4}
 .sfx span{position:absolute;bottom:-40px;width:40px;height:40px;animation:sfxup 2.2s ease-out forwards;opacity:0}
 .sfx span svg{width:100%;height:100%;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.25))}
 @keyframes sfxup{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-260px) rotate(var(--r)) scale(1.15)}}
@@ -326,6 +326,9 @@ body.compact.typing .quickbar{display:none!important}
 #game .fxbar button{width:100%;height:38px;padding:0;justify-content:center;border-radius:12px;gap:0}
 #game .fxbar svg{width:24px;height:24px}
 @media (min-width:600px){#game .fxbar{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}#game .fxbar button{height:44px}#game .fxbar svg{width:28px;height:28px}}
+
+/* older TV browsers: no aspect-ratio support */
+
 </style>
 
 <div class="wrap">
@@ -899,5 +902,9 @@ $('#newSess').onclick=async()=>{unlock();if(room){try{await room.leave()}catch(e
 applyStatic();
 render();
 }
+
+(function(){var ok=false;try{ok=window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','4/3')}catch(e){}if(ok)return;
+function fix(){var l=document.querySelectorAll('.sheet');for(var i=0;i<l.length;i++){var w=l[i].getBoundingClientRect().width;if(w>0)l[i].style.height=Math.round(w*0.75)+'px'}}
+setInterval(fix,500);window.addEventListener('resize',fix);setTimeout(fix,0)})();
 </script>
 </body></html>
