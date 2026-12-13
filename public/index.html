@@ -1519,8 +1519,9 @@ function fitR(z){const free=Math.max(1,z.W*z.H-z.sq.w*z.sq.h);const nr=Math.max(
 /* ---- qué burbujas están: las 6 de hola/adiós/bien siempre, y las demás rotan cada 30 s ---- */
 function slot(){return Math.floor(Date.now()/ROT)}
 function wantVis(z){const o=others(),n=Math.max(0,cap(z)-VOZ.length),off=(slot()*3)%Math.max(1,o.length);const out=[];for(let i=0;i<Math.min(n,o.length);i++)out.push(o[(off+i)%o.length]);if(Date.now()>=voz0)VOZ.forEach(k=>{if(ICO[k])out.push(k)});return out}
-function cand(){const o=others(),off=(slot()*3)%Math.max(1,o.length),c=[];for(let i=0;i<Math.min(20,o.length);i++)c.push(o[(off+i)%o.length]);return c.concat(VOZ)}
-function prizeKey(i){const c=cand(),taken=[];for(let j=0;j<i;j++)taken.push(prizeKey(j));let n=0,k;do{k=c[hsh((S.gid||'g')+':'+slot()+':'+i+':'+gen[i]+':'+n)%c.length];n++}while(taken.includes(k)&&n<20);return k}
+// los premios quedan fijos en 3 botones (no saltan con la rotación); se los lleva quien hace explotar el botón
+function cand(){return keys()}
+function prizeKey(i){const c=cand(),taken=[];for(let j=0;j<i;j++)taken.push(prizeKey(j));let n=0,k;do{k=c[hsh((S.gid||'g')+':'+i+':'+gen[i]+':'+n)%c.length];n++}while(taken.includes(k)&&n<20);return k}
 
 function mk(k){const b=document.createElement('button');b.type='button';b.className='vb in';const dd=Math.round(R0*2)+'px';b.style.width=b.style.height=dd;b.style.margin=(-R0)+'px 0 0 '+(-R0)+'px';b.innerHTML=ICO[k]+'<i></i>';b.setAttribute('aria-label',(typeof T_==='function'?T_((FX.find(f=>f[0]===k)||[])[1]||k):k));b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tap(k)});layer.append(b);els[k]=b;setTimeout(()=>b.classList.remove('in'),600);look(k);return b}
 function spawn(k,z){const gm=Math.hypot(G.x,G.y)||1,gx=G.x/gm,gy=G.y/gm;const cx=z.W/2-gx*z.W*.45,cy=z.H/2-gy*z.H*.45;const hx=(hsh(k)%1000)/1000-.5,hy=(hsh(k+'y')%1000)/1000-.5;
@@ -1540,8 +1541,8 @@ function variant(k){const al=ALT[k];if(!al||!al.length)return 0;if(ALT5[k]){cons
 function tap(k){try{unlock()}catch(e){}const n=Date.now();if(n-lastTap<130)return;lastTap=n;const v=variant(k);buzz(k,myName||'',v,me);try{send('buzz',{k,v})}catch(e){}}
 function buzz(k,name,v,peer){if(gidK!==(S&&S.gid)){reset()}try{countFx(k)}catch(e){}
  try{sfx(ALT[k]?ALT[k][Math.max(0,Math.min(ALT[k].length-1,v|0))]:k)}catch(e){}
- vcnt[k]=(vcnt[k]||0)+1;fly(k);prize(k,name,peer);look(k);
- if(vcnt[k]>=MAXT)boom(k)}
+ vcnt[k]=(vcnt[k]||0)+1;fly(k);look(k);
+ if(vcnt[k]>=MAXT){prize(k,name,peer);boom(k)}}
 function at(k){const a=P[k];return a?{x:a.x,y:a.y}:null}
 function fly(k){const p=at(k);if(!p)return;const f=document.createElement('div');f.className='vfly';f.innerHTML=ICO[k];f.style.left=p.x+'px';f.style.top=(p.y-20)+'px';layer.append(f);setTimeout(()=>f.remove(),1500)}
 function boom(k){vcnt[k]=0;vexp[k]=(vexp[k]||0)+1;const p=at(k);
