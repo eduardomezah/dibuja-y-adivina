@@ -1556,7 +1556,7 @@ function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null)ret
 function onOri(e){if(e.beta==null||gotMotion)return;const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;setG(Math.sin(g),Math.sin(b))}
 function sensors(){if(sensOn)return;sensOn=true;addEventListener('devicemotion',onMotion);addEventListener('deviceorientation',onOri)}
 async function askTilt(){try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')return}if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){try{await DeviceOrientationEvent.requestPermission()}catch(e){}}}catch(e){}sensOn=false;sensors();setTimeout(()=>{if(gotSensor)document.body.classList.remove('vios')},600)}
-const needAsk=!!(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function');
+const needAsk=iOS&&!!(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function');
 if(!needAsk)sensors();
 
 /* ---- respuesta en las rayitas de arriba ---- */
