@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:#0B0A18;font-family:'DM Sans',system-u
 .last b{color:#F5F3FF}
 .last.got{color:#C8F560}
 .layer{position:absolute;inset:0;z-index:3;pointer-events:none}
-.bb{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;will-change:transform;border-radius:99px;border:2.5px solid #0E0C1E;display:grid;place-items:center;pointer-events:auto;cursor:pointer;opacity:1;transition:opacity .35s;box-shadow:0 4px 0 #0E0C1E;touch-action:manipulation;padding:0}
+.bb{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;will-change:transform;border-radius:99px;border:2.5px solid #0E0C1E;display:grid;place-items:center;pointer-events:auto;cursor:pointer;opacity:1;transition:opacity .35s;box-shadow:0 4px 0 #0E0C1E;touch-action:manipulation;padding:0}
 .bb svg{width:70%;height:70%;pointer-events:none}
 .bb.dim{opacity:.5;pointer-events:none}
 
@@ -61,7 +61,7 @@ function load(k){if(buf[k]||!ac||!SND[k])return;buf[k]='l';const b=atob(SND[k]),
 function play(k,rate){unlock();load(k);const go=()=>{const b=buf[k];if(!b||b==='l')return false;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=.85;s.connect(g).connect(ac.destination);s.start();return true};if(!go()){let n=0;const iv=setInterval(()=>{if(go()||++n>25)clearInterval(iv)},50)}}
 function boom(){if(!ac)return;const t=ac.currentTime,n=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=ac.createBufferSource(),g=ac.createGain();s.buffer=n;g.gain.value=.9;s.connect(g).connect(ac.destination);s.start(t)}
 // ---- estado compartido (en el juego real lo manda la sala) ----
-const VIS=Math.ceil(ITEMS.length/2);
+const VIS=ITEMS.length;
 let order=ITEMS.map(it=>it.k);// orden de llegada
 let visible=order.slice(0,VIS).map(k=>({k,t:Date.now(),used:0}));let pool=order.slice(VIS);
 const count={};
@@ -72,7 +72,7 @@ function spawn(k){const z=zones();const cx=z.W/2-G.x*z.W*.45,cy=z.H/2-G.y*z.H*.4
 const els={};
 function draw(){visible.forEach(v=>{const it=ITEMS.find(x=>x.k===v.k);let b=els[v.k];if(!b){b=document.createElement('button');b.className='bb in';b.style.background=it.c;b.innerHTML=it.i+'<i></i>';b.setAttribute('aria-label',it.n);b.onpointerdown=e=>{e.preventDefault();tap(v.k,'Vos')};layer.append(b);els[v.k]=b;if(!P[v.k])spawn(v.k);setTimeout(()=>b.classList.remove('in'),600)}
   const n=count[v.k]||0;b.classList.toggle('cnt',n>0);b.querySelector('i').textContent=n;P[v.k].s=1})}
-let Z=null;const R0=29;
+let Z=null;const R0=26;
 function step(){if(!Z)Z=zones();const z=Z,ks=visible.map(v=>v.k).filter(k=>P[k]&&els[k]);const sq=z.sq;
  for(const k of ks){const a=P[k];a.vx+=G.x*.45;a.vy+=G.y*.45;a.vx*=.985;a.vy*=.995;a.x+=a.vx;a.y+=a.vy}
  for(let it=0;it<4;it++){
