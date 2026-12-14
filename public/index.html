@@ -1491,7 +1491,7 @@ render();
 /*VASO-JS-START*/
 /* ===== Vaso de reacciones: burbujas con peso que llenan la pantalla alrededor del panel ===== */
 (function(){
-let R0=21;const NV=48,DT=1/120,GRAV=1900,REST=.18,MU=.35,SLOP=.4,ITER=8,MAXT=10,ROT=30000;
+let R0=21;const NV=999,DT=1/120,GRAV=1900,REST=.18,MU=.35,SLOP=.4,ITER=8,MAXT=10,ROT=30000;
 const VOZ=['hola','adios','bienf','holam','adiosm','bienm'],FUERA=['diosmio','diosmiom','fuegos'];
 const GOLD=[255,201,60];
 let baseH=0,baseT=0,on=false,layer=null,Z=null,acc=0,lastT=0,idn=0,gidK=null,voz0=0,slotNow=-1;
@@ -1514,9 +1514,9 @@ function sizeSheet(){const st=$q('#game .stagecol'),sh=$q('#game .stagecol .shee
  const gap=2*(2*R0+12);let w=Math.min(r.width-gap,r.height*.84-resv,900);w=Math.max(140,Math.floor(w));let h=Math.floor(Math.min(w+resv,r.height-8));
  const k=w+'x'+h;if(k===lastSz&&sh.style.width===w+'px')return;lastSz=k;sh.style.setProperty('width',w+'px','important');sh.style.setProperty('height',h+'px','important');try{fitCanvas()}catch(e){}Z=null}
 function unsize(){const sh=$q('#game .stagecol .sheet');if(sh){sh.style.removeProperty('width');sh.style.removeProperty('height')}lastSz='';try{fitCanvas()}catch(e){}}
-// todos ven la misma cantidad (48) y las mismas; si la pantalla es chica, las burbujas se achican un poco
+// todos ven todas (menos fuegos, que es del final); si la pantalla es chica, las burbujas se achican un poco
 function cap(z){return Math.min(keys().length,NV)}
-function fitR(z){const free=Math.max(1,z.W*z.H-z.sq.w*z.sq.h);const nr=Math.max(14,Math.min(21,Math.sqrt(.6*free/(4*cap(z)))));if(Math.abs(nr-R0)>.4){R0=nr;const dd=Math.round(R0*2)+'px';for(const k in els){const b=els[k];b.style.width=b.style.height=dd;b.style.margin=(-R0)+'px 0 0 '+(-R0)+'px'}}}
+function fitR(z){const free=Math.max(1,z.W*z.H-z.sq.w*z.sq.h);const nr=Math.max(12,Math.min(21,Math.sqrt(.6*free/(4*cap(z)))));if(Math.abs(nr-R0)>.4){R0=nr;const dd=Math.round(R0*2)+'px';for(const k in els){const b=els[k];b.style.width=b.style.height=dd;b.style.margin=(-R0)+'px 0 0 '+(-R0)+'px'}}}
 
 /* ---- qué burbujas están: las 6 de hola/adiós/bien siempre, y las demás rotan cada 30 s ---- */
 function slot(){return Math.floor(Date.now()/ROT)}
