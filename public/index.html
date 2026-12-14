@@ -761,6 +761,8 @@ body:not(.vaso) #vfoot{display:none}
 body.vaso #game .bar .ttl{min-width:0}
 html body.vaso #game .chat{position:relative;z-index:6}
 
+body.vaso #game #hint span.ghost{color:rgba(245,243,255,.32)!important;font-weight:800}
+
 /*VASO-CSS-END*/</style>
 
 <div class="wrap">
@@ -1600,7 +1602,7 @@ if(!needAsk)sensors();
 
 /* ---- respuesta en las rayitas de arriba ---- */
 let formHome=null;
-function moveForm(){const f=$q('#sendForm'),mid=$q('#game .bar .mid');if(!f||!mid)return;if(f.parentElement!==mid){formHome=f.parentElement;mid.append(f)}if(!mid.querySelector('.vhand')){const h=document.createElement('span');h.className='vhand';h.innerHTML='<svg viewBox="0 0 24 24"><path d="M9.2 21.5c-2.4-1.3-4-3.8-4-6.6v-2.6c0-.9 1.4-1.1 1.6-.2l.5 2V4.6c0-1.1 1.7-1.1 1.7 0v6.2-1.6c0-1.1 1.7-1.1 1.7 0v1.6-.9c0-1.1 1.7-1.1 1.7 0v1.3-.5c0-1.1 1.7-1.1 1.7 0v4.6c0 3.4-1.6 6.3-4.9 6.3z" fill="#f6c9a0" stroke="#1b1a17" stroke-width="1.3" stroke-linejoin="round"/></svg>';mid.append(h)}}
+function moveForm(){const sy=$q('#say');if(sy&&!sy.dataset.vk){sy.dataset.vk=1;sy.setAttribute('autocorrect','off');sy.setAttribute('autocapitalize','off');sy.setAttribute('spellcheck','false');sy.setAttribute('autocomplete','off')}const f=$q('#sendForm'),mid=$q('#game .bar .mid');if(!f||!mid)return;if(f.parentElement!==mid){formHome=f.parentElement;mid.append(f)}if(!mid.querySelector('.vhand')){const h=document.createElement('span');h.className='vhand';h.innerHTML='<svg viewBox="0 0 24 24"><path d="M9.2 21.5c-2.4-1.3-4-3.8-4-6.6v-2.6c0-.9 1.4-1.1 1.6-.2l.5 2V4.6c0-1.1 1.7-1.1 1.7 0v6.2-1.6c0-1.1 1.7-1.1 1.7 0v1.6-.9c0-1.1 1.7-1.1 1.7 0v1.3-.5c0-1.1 1.7-1.1 1.7 0v4.6c0 3.4-1.6 6.3-4.9 6.3z" fill="#f6c9a0" stroke="#1b1a17" stroke-width="1.3" stroke-linejoin="round"/></svg>';mid.append(h)}}
 function restoreForm(){const f=$q('#sendForm'),ch=formHome||$q('.chat');if(f&&ch&&f.parentElement!==ch){ch.append(f)}document.body.classList.remove('vin')}
 function canType(){return S&&S.phase==='draw'&&!(typeof amDrawer==='function'&&amDrawer())}
 function openIn(){if(!canType())return;if(!document.body.classList.contains('vslot'))document.body.classList.add('vin');const s=$q('#say');try{s.focus({preventScroll:true})}catch(e){s.focus()}}
@@ -1608,14 +1610,15 @@ document.addEventListener('pointerdown',e=>{if(!on)return;const h=e.target.close
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='say')setTimeout(()=>{const s=$q('#say');if(document.activeElement!==s&&!(s&&s.value))document.body.classList.remove('vin')},250)});
 
 /* ---- escribir directo sobre las rayitas; al completar se manda solo ---- */
-function blanks(){return (S&&Array.isArray(S.hint))?S.hint.filter(c=>c==='_').length:0}
+// se escribe la palabra entera; las letras de pista se ven translúcidas como guía
+function blanks(){return (S&&Array.isArray(S.hint))?S.hint.filter(c=>c!==' ').length:0}
 function typedL(){const s=$q('#say');return s?[...String(s.value||'').replace(/\s+/g,'')]:[]}
 function slotTyped(){return typedL().length>0}
 function fillHint(){if(!on||!document.body.classList.contains('vslot'))return;const h=$q('#hint');if(!h||!Array.isArray(S.hint))return;const sp=[...h.querySelectorAll('span')];const v=typedL();let j=0;
- S.hint.slice(0,40).forEach((c,i)=>{const e=sp[i];if(!e||c!=='_')return;const ch=v[j++]||'';e.textContent=ch.toUpperCase();e.classList.toggle('typed',!!ch);e.classList.toggle('next',!ch&&j-1===v.length)})}
+ S.hint.slice(0,40).forEach((c,i)=>{const e=sp[i];if(!e||c===' ')return;const ch=v[j++]||'';const gh=!ch&&c!=='_';e.textContent=ch?ch.toUpperCase():(gh?String(c).toUpperCase():'');e.classList.toggle('typed',!!ch);e.classList.toggle('ghost',gh);e.classList.toggle('next',!ch&&j-1===v.length)})}
 let sending=false;
 function onType(){if(!on||!document.body.classList.contains('vslot'))return;const s=$q('#say'),n=blanks();let v=typedL();if(v.length>n){v=v.slice(0,n);s.value=v.join('')}fillHint();document.body.classList.toggle('vguess',!v.length);
- if(n&&v.length===n&&!sending){sending=true;let j=0;const g=S.hint.map(c=>c==='_'?v[j++]:c).join('');s.value=g;const f=$q('#sendForm');try{f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))}catch(e){}
+ if(n&&v.length===n&&!sending){sending=true;let j=0;const g=S.hint.map(c=>c===' '?' ':v[j++]).join('');s.value=g;const f=$q('#sendForm');try{f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))}catch(e){}
   setTimeout(()=>{sending=false;s.value='';fillHint();if(S.phase==='draw'&&!(S.guessed||[]).includes(me)){const h=$q('#hint');if(h){h.classList.remove('vno');void h.offsetWidth;h.classList.add('vno')}}},450)}}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='say')onType()},true);
 /* ---- ronda, nivel, salir y sala: abajo, para despejar arriba ---- */
