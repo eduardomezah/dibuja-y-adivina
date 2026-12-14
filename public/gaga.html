@@ -1,16 +1,17 @@
 <!doctype html><html lang="es"><head><script src="claude-shim.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gagamanía</title><meta name="theme-color" content="#15122A"><meta name="description" content="Gagamanía: el quiz para Little Monsters. Jugá con amigos desde el celu.">
+<title>Gagamanía</title><meta name="theme-color" content="#0B0816"><meta name="description" content="Gagamanía: el quiz para Little Monsters. Jugá con amigos desde el celu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#15122A;--card:#221E3D;--chip:#2E2950;--line:#3A3463;--lime:#C8F560;--coral:#FF6B6B;--violet:#8C7BFF;--orange:#FFB84D;--pink:#FF4FA3;--mute:#A9A3C9;--txt:#F5F3FF}
+:root{--bg:#0B0816;--card:#1A1230;--chip:#2A1E48;--line:#3D2C66;--lime:#FF3EA5;--cyan:#33E1FF;--coral:#FF6B6B;--violet:#8B5CFF;--orange:#FFE14D;--pink:#FF3EA5;--mute:#B7A9DA;--txt:#FFF6FD}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:500 16px 'DM Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#3a1650 0%,var(--bg) 55%)}
+body{overflow:hidden;background:radial-gradient(90% 55% at 15% 0%,rgba(255,62,165,.35),transparent 60%),radial-gradient(80% 50% at 100% 20%,rgba(51,225,255,.25),transparent 60%),radial-gradient(90% 60% at 50% 110%,rgba(139,92,255,.35),transparent 60%),var(--bg)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 15%,#fff8,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent);opacity:.8}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0}
 .scr{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
 .scr[hidden]{display:none}
-.btn{border:0;border-radius:16px;background:var(--lime);color:#15122A;font-weight:800;font-size:18px;padding:14px 18px;box-shadow:0 4px 0 #8DB33A}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8DB33A}
+.btn{border:0;border-radius:16px;background:linear-gradient(90deg,#FF3EA5,#8B5CFF);color:#fff;font-weight:800;font-size:18px;padding:14px 18px;box-shadow:0 4px 0 #6A1F7A}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #6A1F7A}
 .btn.alt{background:var(--chip);color:var(--txt);box-shadow:0 4px 0 #0E0C1E}
 .btn[disabled]{opacity:.45}
 input.f{width:100%;border:2px solid var(--line);background:var(--card);color:var(--txt);border-radius:14px;padding:13px 14px;font:700 18px 'DM Sans',system-ui;outline:0}
@@ -19,15 +20,19 @@ input.f:focus{border-color:var(--violet)}
 /* inicio */
 #home{align-items:center;justify-content:center;gap:16px;text-align:center}
 .logo{font-size:clamp(44px,12vw,72px);line-height:.95;letter-spacing:-1px}
-.logo b{display:block;background:linear-gradient(90deg,#FF4FA3,#C8F560 55%,#8C7BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{display:block;background:linear-gradient(90deg,#FF3EA5,#FFE14D 35%,#33E1FF 65%,#8B5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:15px;color:var(--mute);margin-top:6px}
 .homebox{width:min(380px,100%);display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .or{font-size:12px;color:var(--mute);margin:4px 0}
 #err{color:var(--coral);font-weight:700;min-height:20px;font-size:14px}
+.me{display:flex;gap:10px;align-items:center}
+.ph{width:58px;height:58px;flex:none;border-radius:99px;border:2px dashed var(--pink);display:grid;place-items:center;overflow:hidden;cursor:pointer;font:800 12px 'DM Sans';color:var(--pink);position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.ph.on img{display:block}.ph.on{border-style:solid}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:99px}
 /* sala */
 #lobby{gap:12px;align-items:center}
-.code{background:var(--violet);color:#fff;border-radius:18px;padding:10px 18px;text-align:center;box-shadow:0 4px 0 #5b4bd1}
+.code{background:linear-gradient(120deg,#FF3EA5,#8B5CFF 50%,#33E1FF);color:#fff;border-radius:18px;padding:10px 18px;text-align:center;box-shadow:0 4px 0 #4a1f7a}
 .code small{display:block;font-size:12px;opacity:.85}.code b{font:800 34px 'Bricolage Grotesque';letter-spacing:4px}
 .plist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
 .pl{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:8px;font-weight:800}
@@ -37,13 +42,16 @@ input.f:focus{border-color:var(--violet)}
 .cfg label{font-size:13px;color:var(--mute);font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:2px solid var(--line);background:var(--chip);border-radius:99px;padding:7px 14px;font-weight:800}
-.chips button[aria-pressed="true"]{background:var(--lime);color:#15122A;border-color:var(--lime)}
+.chips button[aria-pressed="true"]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.chips.al button{font-size:13px;padding:6px 11px}
+.note{font-size:12px;color:var(--orange);font-weight:800}
 .spacer{flex:1}
 /* juego */
 #play{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;flex:none;height:52px}
 .qn{font:800 15px 'DM Sans';color:var(--mute)}
-.kind{background:var(--chip);border-radius:99px;padding:5px 10px;font:800 12px 'DM Sans';color:var(--lime)}
+.kind{background:var(--chip);border-radius:99px;padding:5px 10px;font:800 12px 'DM Sans';color:var(--cyan)}
+.alb{border-radius:99px;padding:5px 10px;font:800 11px 'DM Sans';color:#0B0816;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
 .ring{margin-left:auto;width:46px;height:46px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 18px 'Bricolage Grotesque'}
@@ -54,11 +62,11 @@ input.f:focus{border-color:var(--violet)}
 .opts{display:grid;grid-template-columns:1fr;gap:8px}
 .op{border:0;border-radius:14px;padding:11px 12px;font:800 15px 'DM Sans';color:#15122A;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;min-height:46px}
 .op i{font-style:normal;width:24px;height:24px;border-radius:8px;background:rgba(21,18,42,.18);display:grid;place-items:center;flex:none;font-size:13px}
-.op:nth-child(1){background:#FF6B6B}.op:nth-child(2){background:#8C7BFF;color:#fff}.op:nth-child(3){background:#FFB84D}.op:nth-child(4){background:#4FD1C5}
+.op:nth-child(1){background:#FF3EA5;color:#fff}.op:nth-child(2){background:#8B5CFF;color:#fff}.op:nth-child(3){background:#FFE14D}.op:nth-child(4){background:#33E1FF}
 .op.sel{outline:3px solid #fff;outline-offset:2px}
 .op.dim{opacity:.35}.op.ok{outline:3px solid var(--lime);outline-offset:2px;opacity:1}
 .vf{grid-template-columns:1fr 1fr}.vf .op{justify-content:center;font-size:19px;min-height:64px}
-.vf .op:nth-child(1){background:var(--lime)}.vf .op:nth-child(2){background:#FF6B6B}
+.vf .op:nth-child(1){background:#33E1FF;color:#0B0816}.vf .op:nth-child(2){background:#FF3EA5;color:#fff}
 .ord .op{background:var(--chip)!important;color:var(--txt)!important;border:2px solid var(--line)}
 .ord .op i{background:var(--line);color:var(--txt)}
 .ord .op.on{border-color:var(--lime)}.ord .op.on i{background:var(--lime);color:#15122A}
@@ -73,13 +81,31 @@ input.f:focus{border-color:var(--violet)}
 .wait{text-align:center;font-weight:800;color:var(--mute);font-size:14px}
 .res{text-align:center;display:flex;flex-direction:column;gap:6px}
 .res .big{font:800 26px 'Bricolage Grotesque'}
-.res .good{color:var(--lime)}.res .bad{color:var(--coral)}
+.res .good{color:var(--cyan)}.res .bad{color:var(--coral)}
 .res .ans{background:var(--chip);border-radius:12px;padding:8px;font-weight:800}
 .rk{display:flex;flex-direction:column;gap:5px;margin-top:4px}
 .rk div{display:flex;justify-content:space-between;background:var(--chip);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px}
-.rk span.p{color:var(--lime)}
+.rk span.p{color:var(--cyan)}
 .foot{flex:none;display:flex;justify-content:center;gap:12px;font-size:12px;color:var(--mute);padding-top:6px}
 .foot a{color:var(--mute)}
+/* encuesta */
+.bars{display:flex;flex-direction:column;gap:6px}
+.bars div{position:relative;background:var(--chip);border-radius:10px;padding:7px 10px;font-weight:800;font-size:14px;overflow:hidden;text-align:left}
+.bars div i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#FF3EA5aa,#8B5CFFaa);z-index:0}
+.bars div span{position:relative;z-index:1}.bars div b{position:relative;z-index:1;float:right}
+.bars div.win{outline:2px solid var(--orange)}
+/* boleto dorado */
+.ticket{width:min(420px,100%);border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#FFF3B0,#F5C542 30%,#C9952B 55%,#FFE48A 80%,#E0B23C);color:#3a2600;box-shadow:0 10px 40px rgba(245,197,66,.45),inset 0 0 0 2px #fff6;position:relative;overflow:hidden;animation:tk 1.2s cubic-bezier(.2,1.4,.4,1)}
+.ticket::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff9 45%,transparent 60%);animation:shine 2.4s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes tk{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.ticket h3{font-size:22px;letter-spacing:1px}.ticket .who{font:800 30px 'Bricolage Grotesque';margin:6px 0}
+.ticket ul{margin:8px 0 0;padding-left:18px;font-size:12px;font-weight:700}
+.ticket small{display:block;margin-top:8px;font-size:10px;opacity:.8}
+.flight{margin:6px 0 4px;overflow:hidden}.flight svg{width:100%;height:auto;display:block}
+.flight .pl{animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-14px,4px) rotate(-2deg)}50%{transform:translate(10px,-4px) rotate(2deg)}100%{transform:translate(-14px,4px) rotate(-2deg)}}
+.flight .cl{animation:clouds 4s linear infinite}@keyframes clouds{from{transform:translateX(40px)}to{transform:translateX(-60px)}}
 /* final */
 #end{align-items:center;gap:12px;overflow:auto}
 .podium{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
@@ -105,7 +131,7 @@ input.f:focus{border-color:var(--violet)}
 <section id="home" class="scr">
  <div><h1 class="logo">Gaga<b>manía</b></h1><div class="sub">El quiz para Little Monsters</div></div>
  <div class="homebox">
-  <input id="nm" class="f" maxlength="16" placeholder="Tu nombre" autocomplete="off">
+  <div class="me"><label class="ph" id="phBtn"><input type="file" id="phIn" accept="image/*" hidden><img id="phImg" alt=""><span id="phTxt">+ Foto</span></label><input id="nm" class="f" maxlength="16" placeholder="Tu nombre" autocomplete="off"></div>
   <button id="newRoom" class="btn" type="button">Crear sala</button>
   <div class="or">o entrá con un código</div>
   <form id="joinF" class="row"><input id="codeIn" class="f" maxlength="4" placeholder="CÓDIGO" autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:3px"><button class="btn alt" type="submit">Entrar</button></form>
@@ -117,7 +143,8 @@ input.f:focus{border-color:var(--violet)}
  <div class="code"><small>Código de la sala</small><b id="codeTxt">----</b></div>
  <div class="plist" id="plist"></div>
  <div class="cfg" id="cfg">
-  <label>Preguntas</label><div class="chips" id="cN"></div>
+  <label>Temas</label><div class="chips al" id="cA"></div>
+  <label>Consignas</label><div class="chips" id="cN"></div><div class="note" id="gNote"></div>
   <label>Segundos por pregunta</label><div class="chips" id="cT"></div>
  </div>
  <div class="wait" id="lobWait"></div>
@@ -126,13 +153,14 @@ input.f:focus{border-color:var(--violet)}
  <button id="leave1" class="btn alt" type="button" style="width:min(420px,100%)">Salir</button>
 </section>
 <section id="play" class="scr" hidden>
- <div class="top"><span class="qn" id="qn">1/10</span><span class="kind" id="kind">Trivia</span><span class="myscore" id="mys">0 pts</span>
-  <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#2E2950" stroke-width="5"/><circle id="ringC" cx="20" cy="20" r="17" fill="none" stroke="#C8F560" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="tleft">15</b></div></div>
+ <div class="top"><span class="qn" id="qn">1/10</span><span class="alb" id="alb"></span><span class="kind" id="kind">Trivia</span><span class="myscore" id="mys">0 pts</span>
+  <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#2E2950" stroke-width="5"/><circle id="ringC" cx="20" cy="20" r="17" fill="none" stroke="#33E1FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="tleft">15</b></div></div>
  <div id="stage"><div id="bub"></div><div id="card"></div></div>
  <div class="foot"><a href="#" id="leave2">Salir</a><span id="sala"></span></div>
 </section>
 <section id="end" class="scr" hidden>
  <h1 style="font-size:32px;margin-top:10px">¡Terminó!</h1>
+ <div id="ticketBox"></div>
  <div class="podium" id="podium"></div>
  <div class="rk" id="finalRk" style="width:min(420px,100%)"></div>
  <div class="spacer"></div>
@@ -161,108 +189,171 @@ function sfx(k){try{if(!ac)return;const t=ac.currentTime;
   else if(k==='confeti'){[1047,1319,1568,2093].forEach((f,i)=>tone('triangle',f,t+i*.06,.3,.15))}
   else if(k==='alarma'){for(let i=0;i<6;i++)tone('square',i%2?660:880,t+i*.15,.14,.07)}
   else if(k==='bocina'){tone('sawtooth',240,t,.22,.2,200);tone('sawtooth',240,t+.3,.3,.2,190)}}catch(e){}}
-// Banco de preguntas de Gagamanía. a = índice de la respuesta correcta (en mc), true/false (en vf).
-// ord: los items van en el orden correcto (del más viejo al más nuevo). ana: título a armar.
-// Sin letras de canciones: solo títulos, discos, años, películas, premios y datos.
+// Banco de consignas de Gagamanía. al = bloque temático.
+// mc: a = índice correcto (en o). vf: a = true/false. ord: o en orden correcto. ana: w = título a armar.
+// enc: encuesta monstruosa, no hay respuesta correcta: suma quien vota con la mayoría.
+// Sin letras de canciones y sin fotos: títulos, discos, años, looks descritos, datos y anécdotas.
+const ALB={
+ fame:{n:'The Fame',c:'#FFD23F'},monster:{n:'The Fame Monster',c:'#B9B4C7'},btw:{n:'Born This Way',c:'#FF4F6E'},
+ artpop:{n:'ARTPOP',c:'#FF3EA5'},jazz:{n:'Jazz con Tony',c:'#C9A15A'},joanne:{n:'Joanne',c:'#FF8FB1'},
+ star:{n:'A Star Is Born',c:'#E8A33D'},chroma:{n:'Chromatica',c:'#33E1FF'},harle:{n:'Harlequin',c:'#E5484D'},
+ mayhem:{n:'Mayhem',c:'#C0C3CC'},looks:{n:'Looks y polémicas',c:'#8B5CFF'},fandom:{n:'Monster de ley',c:'#7CF29A'}};
 const QB=[
-{t:'mc',q:'¿En qué año salió su primer disco, "The Fame"?',o:['2008','2006','2010','2011'],a:0},
-{t:'mc',q:'¿Cuál es el nombre real de Lady Gaga?',o:['Stefani Joanne Angelina Germanotta','Stephanie Ann Gaga','Joanne Stefani Moretti','Stefani Louise Ciccone'],a:0},
-{t:'mc',q:'¿Cómo se llaman sus fans?',o:['Little Monsters','Swifties','Beliebers','Arianators'],a:0},
-{t:'mc',q:'¿En qué ciudad nació?',o:['Nueva York','Los Ángeles','Chicago','Miami'],a:0},
-{t:'mc',q:'¿Con quién canta "Telephone"?',o:['Beyoncé','Rihanna','Katy Perry','Christina Aguilera'],a:0},
-{t:'mc',q:'¿Con quién canta "Rain on Me"?',o:['Ariana Grande','Dua Lipa','Billie Eilish','Doja Cat'],a:0},
-{t:'mc',q:'¿Con quién canta "Die with a Smile"?',o:['Bruno Mars','Ed Sheeran','The Weeknd','Harry Styles'],a:0},
-{t:'mc',q:'¿Con qué cantante de jazz grabó "Cheek to Cheek"?',o:['Tony Bennett','Frank Sinatra','Michael Bublé','Harry Connick Jr.'],a:0},
-{t:'mc',q:'¿En qué película canta "Shallow"?',o:['A Star Is Born','House of Gucci','Top Gun: Maverick','Joker: Folie à Deux'],a:0},
-{t:'mc',q:'¿Con qué actor canta "Shallow"?',o:['Bradley Cooper','Ryan Gosling','Adam Driver','Joaquin Phoenix'],a:0},
-{t:'mc',q:'¿Qué premio ganó "Shallow" en 2019?',o:['El Óscar a mejor canción original','Un Emmy','Un premio Tony','La Palma de Oro'],a:0},
-{t:'mc',q:'¿Para qué película es "Hold My Hand"?',o:['Top Gun: Maverick','Barbie','Avatar 2','Frozen 2'],a:0},
-{t:'mc',q:'¿A quién interpretó en "House of Gucci"?',o:['Patrizia Reggiani','Donatella Versace','Coco Chanel','Anna Wintour'],a:0},
-{t:'mc',q:'¿Qué personaje hizo en "Joker: Folie à Deux"?',o:['Harley Quinn','Gatúbela','Hiedra Venenosa','Batichica'],a:0},
-{t:'mc',q:'¿Por qué serie ganó un Globo de Oro como actriz?',o:['American Horror Story: Hotel','Glee','Euphoria','The Crown'],a:0},
-{t:'mc',q:'¿De qué era el vestido que usó en los MTV VMA de 2010?',o:['De carne','De chocolate','De papel de diario','De hielo'],a:0},
-{t:'mc',q:'¿En qué año hizo el show de medio tiempo del Super Bowl?',o:['2017','2012','2020','2023'],a:0},
-{t:'mc',q:'¿Cómo se llamó su gira de 2009 a 2011?',o:['The Monster Ball Tour','The Chromatica Ball','Joanne World Tour','The Mayhem Ball'],a:0},
-{t:'mc',q:'¿Cuánta gente fue a su show gratis en Copacabana, en 2025?',o:['Unos 2,1 millones','Unas 500 mil','Unas 900 mil','Unos 5 millones'],a:0},
-{t:'mc',q:'¿Qué disco sacó en 2025?',o:['Mayhem','Chromatica','Joanne','Artpop'],a:0},
-{t:'mc',q:'¿Qué disco sacó en 2020?',o:['Chromatica','Mayhem','Born This Way','Joanne'],a:0},
-{t:'mc',q:'¿De qué disco es "Bad Romance"?',o:['The Fame Monster','The Fame','Born This Way','Artpop'],a:0},
-{t:'mc',q:'¿De qué disco es "Applause"?',o:['Artpop','Joanne','Chromatica','The Fame'],a:0},
-{t:'mc',q:'¿De qué disco es "Million Reasons"?',o:['Joanne','Artpop','Mayhem','The Fame Monster'],a:0},
-{t:'mc',q:'¿De qué disco es "Abracadabra"?',o:['Mayhem','Chromatica','Harlequin','Born This Way'],a:0},
-{t:'mc',q:'¿De qué disco es "Stupid Love"?',o:['Chromatica','Joanne','Artpop','Mayhem'],a:0},
-{t:'mc',q:'¿De qué disco es "Judas"?',o:['Born This Way','The Fame','Joanne','Chromatica'],a:0},
-{t:'mc',q:'¿Cuál fue su primer single?',o:['Just Dance','Poker Face','Paparazzi','Telephone'],a:0},
-{t:'mc',q:'¿Qué canción se hizo viral en TikTok gracias a la serie "Merlina"?',o:['Bloody Mary','Judas','Marry the Night','Alejandro'],a:0},
-{t:'mc',q:'¿Cómo se llama su marca de maquillaje?',o:['Haus Labs','Fenty Beauty','Rare Beauty','Kylie Cosmetics'],a:0},
-{t:'mc',q:'¿Cómo se llama su fundación?',o:['Born This Way Foundation','Monster Foundation','Little Monsters Fund','Chromatica Trust'],a:0},
-{t:'mc',q:'¿Qué Grammy ganó "Mayhem" en 2026?',o:['Mejor álbum vocal pop','Álbum del año','Mejor álbum de rock','Mejor álbum latino'],a:0},
-{t:'mc',q:'¿Qué disco sacó en 2024, junto con la película del Joker?',o:['Harlequin','Joanne','Artpop','Chromatica'],a:0},
-{t:'mc',q:'¿Cómo se llama la gira de "Mayhem"?',o:['The Mayhem Ball','The Monster Ball','Enigma','Dive Bar Tour'],a:0},
-{t:'mc',q:'¿En qué ciudad hizo su residencia "Enigma"?',o:['Las Vegas','Londres','París','Nueva York'],a:0},
-{t:'mc',q:'Su nombre artístico viene de una canción de Queen. ¿Cuál?',o:['Radio Ga Ga','Bohemian Rhapsody','We Will Rock You','Don\'t Stop Me Now'],a:0},
-{t:'mc',q:'¿Cómo le dicen sus fans a ella?',o:['Mother Monster','Queen B','Material Girl','Princess of Pop'],a:0},
-{t:'mc',q:'¿En qué año nació?',o:['1986','1982','1990','1979'],a:0},
-{t:'mc',q:'¿En qué película su personaje se llama Ally?',o:['A Star Is Born','House of Gucci','Machete Kills','Sin City 2'],a:0},
-{t:'mc',q:'¿Qué Grammy ganó "Abracadabra" en 2026?',o:['Mejor grabación dance pop','Canción del año','Grabación del año','Mejor canción de rock'],a:0},
-{t:'vf',q:'"Poker Face" es del disco "The Fame".',a:true},
-{t:'vf',q:'Lady Gaga nació en 1986.',a:true},
-{t:'vf',q:'"Telephone" la canta con Rihanna.',a:false},
-{t:'vf',q:'Ganó un Óscar por "Shallow".',a:true},
-{t:'vf',q:'Hizo el show de medio tiempo del Super Bowl en 2017.',a:true},
-{t:'vf',q:'"Chromatica" salió en 2016.',a:false},
-{t:'vf',q:'Sus fans se llaman "Little Monsters".',a:true},
-{t:'vf',q:'El disco "Joanne" se llama así por una tía suya.',a:true},
-{t:'vf',q:'"Rain on Me" la canta con Dua Lipa.',a:false},
-{t:'vf',q:'Su nombre artístico viene de una canción de Queen.',a:true},
-{t:'vf',q:'En "A Star Is Born" su personaje se llama Ally.',a:true},
-{t:'vf',q:'"Die with a Smile" la canta con Bruno Mars.',a:true},
-{t:'vf',q:'"Mayhem" ganó el Grammy al álbum del año 2026.',a:false},
-{t:'vf',q:'El show en la playa de Copacabana fue gratis.',a:true},
-{t:'vf',q:'"Bad Romance" es del disco "Artpop".',a:false},
-{t:'vf',q:'Grabó dos discos con Tony Bennett.',a:true},
-{t:'vf',q:'Hizo de Harley Quinn en "Joker: Folie à Deux".',a:true},
-{t:'vf',q:'"Abracadabra" es del disco "Chromatica".',a:false},
-{t:'vf',q:'Su residencia en Las Vegas se llamó "Enigma".',a:true},
-{t:'vf',q:'Nació en Londres.',a:false},
-{t:'vf',q:'Su marca de maquillaje se llama Haus Labs.',a:true},
-{t:'vf',q:'"Hold My Hand" es de la película "Barbie".',a:false},
-{t:'ord',q:'Ordená los discos del más viejo al más nuevo',o:['The Fame','Born This Way','Artpop','Joanne']},
-{t:'ord',q:'Ordená los discos del más viejo al más nuevo',o:['Joanne','Chromatica','Harlequin','Mayhem']},
-{t:'ord',q:'Ordená las canciones de la más vieja a la más nueva',o:['Just Dance','Bad Romance','Applause','Shallow']},
-{t:'ord',q:'Ordená las canciones de la más vieja a la más nueva',o:['Born This Way','Million Reasons','Rain on Me','Abracadabra']},
-{t:'ord',q:'Ordená las películas de la más vieja a la más nueva',o:['A Star Is Born','House of Gucci','Joker: Folie à Deux']},
-{t:'ord',q:'Ordená las canciones de la más vieja a la más nueva',o:['Poker Face','Telephone','Hold My Hand','Die with a Smile']},
-{t:'ana',q:'Armá el título de la canción',w:'JUST DANCE'},
-{t:'ana',q:'Armá el título de la canción',w:'POKER FACE'},
-{t:'ana',q:'Armá el título de la canción',w:'BAD ROMANCE'},
-{t:'ana',q:'Armá el título de la canción',w:'TELEPHONE'},
-{t:'ana',q:'Armá el título de la canción',w:'ALEJANDRO'},
-{t:'ana',q:'Armá el título de la canción',w:'JUDAS'},
-{t:'ana',q:'Armá el título de la canción',w:'APPLAUSE'},
-{t:'ana',q:'Armá el título de la canción',w:'SHALLOW'},
-{t:'ana',q:'Armá el título de la canción',w:'PAPARAZZI'},
-{t:'ana',q:'Armá el título de la canción',w:'BLOODY MARY'},
-{t:'ana',q:'Armá el título de la canción',w:'RAIN ON ME'},
-{t:'ana',q:'Armá el título de la canción',w:'STUPID LOVE'},
-{t:'ana',q:'Armá el título de la canción',w:'ABRACADABRA'},
-{t:'ana',q:'Armá el título de la canción',w:'DISEASE'},
-{t:'ana',q:'Armá el título de la canción',w:'HOLD MY HAND'},
-{t:'ana',q:'Armá el título del disco',w:'CHROMATICA'},
-{t:'ana',q:'Armá el título del disco',w:'MAYHEM'},
-{t:'ana',q:'Armá el título del disco',w:'JOANNE'},
+// ---------- THE FAME ----------
+{al:'fame',t:'mc',q:'Primer single de Gaga, el que arrancó todo. ¿Cuál fue?',o:['Just Dance','Poker Face','Paparazzi','LoveGame'],a:0},
+{al:'fame',t:'mc',q:'¿Quién la acompaña cantando en "Just Dance"?',o:['Colby O\'Donis','Akon','Flo Rida','Pitbull'],a:0},
+{al:'fame',t:'mc',q:'¿En qué año salió "The Fame"?',o:['2008','2006','2010','2011'],a:0},
+{al:'fame',t:'mc',q:'En el video de "Paparazzi", ¿cómo termina el novio que la tiró del balcón?',o:['Envenenado por ella','Preso por los paparazzi','Casado con ella','Haciéndose famoso'],a:0},
+{al:'fame',t:'mc',q:'¿Qué Grammy ganó "Poker Face"?',o:['Mejor grabación dance','Canción del año','Mejor artista nuevo','Mejor video'],a:0},
+{al:'fame',t:'vf',q:'"Poker Face" es del disco "The Fame".',a:true},
+{al:'fame',t:'vf',q:'"Bad Romance" también es de "The Fame".',a:false},
+{al:'fame',t:'ana',q:'Armá el título (te va a quedar pegado todo el día)',w:'POKER FACE'},
+{al:'fame',t:'ana',q:'Armá el título. Ojo con las Z',w:'PAPARAZZI'},
+{al:'fame',t:'ana',q:'Armá el título y bailalo',w:'JUST DANCE'},
+// ---------- THE FAME MONSTER ----------
+{al:'monster',t:'mc',q:'¿Cuántas canciones nuevas trae "The Fame Monster"?',o:['8','12','5','16'],a:0},
+{al:'monster',t:'mc',q:'¿Con quién canta "Telephone"?',o:['Beyoncé','Rihanna','Katy Perry','Christina Aguilera'],a:0},
+{al:'monster',t:'mc',q:'El video de "Telephone" termina con un cartel que promete una segunda parte. ¿Qué pasó con esa parte 2?',o:['Nunca salió (los fans siguen esperando)','Salió en 2012','Se convirtió en película','Salió pero la borraron'],a:0},
+{al:'monster',t:'mc',q:'¿Cómo se llamó la gira de la era Fame Monster?',o:['The Monster Ball Tour','The Chromatica Ball','artRAVE','Joanne World Tour'],a:0},
+{al:'monster',t:'mc',q:'¿Qué zapatos imposibles usó en el video de "Bad Romance"?',o:['Los "armadillo" de Alexander McQueen','Unas Crocs con plataforma','Unos patines de hielo','Ojotas de oro'],a:0},
+{al:'monster',t:'vf',q:'"Alejandro" es del disco "The Fame Monster".',a:true},
+{al:'monster',t:'vf',q:'"Telephone" la canta con Rihanna.',a:false},
+{al:'monster',t:'ana',q:'Armá el título que todo Little Monster grita en el karaoke',w:'BAD ROMANCE'},
+{al:'monster',t:'ana',q:'Armá el título. No llames, mandá audio',w:'TELEPHONE'},
+{al:'monster',t:'ana',q:'Armá el nombre del que no quiere que la llamen así',w:'ALEJANDRO'},
+// ---------- BORN THIS WAY ----------
+{al:'btw',t:'mc',q:'La tapa de "Born This Way" la muestra convertida en…',o:['Una moto','Un unicornio','Una sirena','Un auto de carrera'],a:0},
+{al:'btw',t:'mc',q:'¿Quién toca el solo de saxo en "The Edge of Glory"?',o:['Clarence Clemons','Kenny G','Lisa Simpson','Bill Clinton'],a:0},
+{al:'btw',t:'mc',q:'¿Qué guitarrista de Queen toca en "You and I"?',o:['Brian May','Freddie Mercury','Slash','Eric Clapton'],a:0},
+{al:'btw',t:'mc',q:'¿Cómo se llama su alter ego masculino, el de los VMAs 2011?',o:['Jo Calderone','Johnny Gaga','Joe Germanotta','Jack Monster'],a:0},
+{al:'btw',t:'mc',q:'En los Grammy 2011 llegó a la alfombra roja adentro de…',o:['Un huevo gigante','Una pecera','Un ataúd dorado','Una bola de boliche'],a:0},
+{al:'btw',t:'mc',q:'"Born This Way" fue comparada con una canción de Madonna. ¿Cuál?',o:['Express Yourself','Like a Prayer','Vogue','Hung Up'],a:0},
+{al:'btw',t:'vf',q:'"Judas" es del disco "Born This Way".',a:true},
+{al:'btw',t:'vf',q:'Jo Calderone cantó "You and I" en los VMAs 2011.',a:true},
+{al:'btw',t:'ana',q:'Armá el título (Judas no te va a ayudar)',w:'JUDAS'},
+{al:'btw',t:'ana',q:'Armá el título del himno',w:'BORN THIS WAY'},
+// ---------- ARTPOP ----------
+{al:'artpop',t:'mc',q:'¿Qué artista diseñó la tapa de ARTPOP?',o:['Jeff Koons','Andy Warhol','Banksy','Frida Kahlo'],a:0},
+{al:'artpop',t:'mc',q:'ARTPOP salió también como…',o:['Una app','Un perfume con forma de disco','Un videojuego de carreras','Una muñeca'],a:0},
+{al:'artpop',t:'mc',q:'En 2013, para viajar con Gaga al iTunes Festival, los fans tenían que…',o:['Mandar capturas de compra de "Applause", pedidos a la radio y selfies','Correr una maratón','Tatuarse ARTPOP','Ganar un concurso de baile'],a:0},
+{al:'artpop',t:'mc',q:'¿Cómo se llamó la gira de ARTPOP?',o:['artRAVE: The ARTPOP Ball','The Monster Ball','Dive Bar Tour','Enigma'],a:0},
+{al:'artpop',t:'mc',q:'¿En qué año salió ARTPOP?',o:['2013','2011','2015','2009'],a:0},
+{al:'artpop',t:'vf',q:'"Applause" fue el primer single de ARTPOP.',a:true},
+{al:'artpop',t:'vf',q:'La tapa de ARTPOP la hizo Banksy.',a:false},
+{al:'artpop',t:'ana',q:'Armá el título y aplaudite',w:'APPLAUSE'},
+{al:'artpop',t:'ana',q:'Armá el título (la diosa, no el planeta)',w:'VENUS'},
+{al:'artpop',t:'ana',q:'Armá el título del disco más incomprendido',w:'ARTPOP'},
+// ---------- JAZZ CON TONY ----------
+{al:'jazz',t:'mc',q:'¿Con qué leyenda del jazz grabó dos discos?',o:['Tony Bennett','Frank Sinatra','Louis Armstrong','Michael Bublé'],a:0},
+{al:'jazz',t:'mc',q:'¿Cómo se llama el primer disco que hicieron juntos (2014)?',o:['Cheek to Cheek','Love for Sale','Harlequin','La Vie en Rose'],a:0},
+{al:'jazz',t:'mc',q:'"Love for Sale" (2021) fue el último disco de…',o:['Tony Bennett','Elton John','Bradley Cooper','Bruno Mars'],a:0},
+{al:'jazz',t:'vf',q:'Hizo dos discos con Tony Bennett.',a:true},
+{al:'jazz',t:'vf',q:'"Cheek to Cheek" salió antes que "Joanne".',a:true},
+// ---------- JOANNE ----------
+{al:'joanne',t:'mc',q:'El disco "Joanne" se llama así por…',o:['Su tía Joanne','Su perra','Su abuela cantante','Una película'],a:0},
+{al:'joanne',t:'mc',q:'Accesorio estrella de la era Joanne:',o:['Un sombrero rosa','Una corona de espinas','Un casco de moto','Anteojos de corazón'],a:0},
+{al:'joanne',t:'mc',q:'¿Cuál fue el primer single de "Joanne"?',o:['Perfect Illusion','Million Reasons','John Wayne','Diamond Heart'],a:0},
+{al:'joanne',t:'mc',q:'Para presentar Joanne hizo una gira tocando en…',o:['Bares chiquitos (Dive Bar Tour)','Estadios de fútbol','Iglesias','Cruceros'],a:0},
+{al:'joanne',t:'mc',q:'Su show de medio tiempo del Super Bowl fue en…',o:['2017','2012','2020','2023'],a:0},
+{al:'joanne',t:'mc',q:'¿Cómo se llama el documental de Netflix de 2017?',o:['Gaga: Five Foot Two','Gaga: Monster Life','Mother Monster','Chromatica Diaries'],a:0},
+{al:'joanne',t:'vf',q:'Su familia tiene un restaurante que se llama Joanne Trattoria.',a:true},
+{al:'joanne',t:'ana',q:'Armá el título (tenés un millón de razones para acertar)',w:'MILLION REASONS'},
+{al:'joanne',t:'ana',q:'Armá el título del disco',w:'JOANNE'},
+// ---------- A STAR IS BORN ----------
+{al:'star',t:'mc',q:'¿Cómo se llama su personaje en "A Star Is Born"?',o:['Ally','Patrizia','Lee','Jo'],a:0},
+{al:'star',t:'mc',q:'¿Quién dirige y coprotagoniza "A Star Is Born"?',o:['Bradley Cooper','Ryan Gosling','Adam Driver','Joaquin Phoenix'],a:0},
+{al:'star',t:'mc',q:'¿Qué premio ganó "Shallow" en 2019?',o:['El Óscar a mejor canción original','Un Emmy','Un Tony','La Copa Libertadores'],a:0},
+{al:'star',t:'mc',q:'¿Cómo se llama el personaje de Bradley Cooper?',o:['Jackson Maine','Johnny Cash','Jack Dawson','Noah Calhoun'],a:0},
+{al:'star',t:'vf',q:'En "A Star Is Born" su personaje se llama Ally.',a:true},
+{al:'star',t:'ana',q:'Armá el título (y aguantá la nota larga)',w:'SHALLOW'},
+// ---------- CHROMATICA ----------
+{al:'chroma',t:'mc',q:'Chromatica es el nombre de…',o:['Un planeta imaginario','Una discoteca de Berlín','Su gata','Una marca de tintura'],a:0},
+{al:'chroma',t:'mc',q:'¿Con quién canta "Rain on Me"?',o:['Ariana Grande','Dua Lipa','Billie Eilish','Doja Cat'],a:0},
+{al:'chroma',t:'mc',q:'¿Con qué grupo de K-pop canta "Sour Candy"?',o:['BLACKPINK','BTS','TWICE','NewJeans'],a:0},
+{al:'chroma',t:'mc',q:'¿Qué galletitas se hicieron rosas por Chromatica?',o:['Oreo','Toddy','Chocolinas','Pepitos'],a:0},
+{al:'chroma',t:'mc',q:'En los VMAs 2020 se hizo famosa por cambiar de…',o:['Barbijo en cada canción','Peluca cada 5 minutos','Idioma en cada premio','Novio en cada show'],a:0},
+{al:'chroma',t:'mc',q:'¿Con qué leyenda canta "Sine from Above"?',o:['Elton John','Paul McCartney','Cher','Madonna'],a:0},
+{al:'chroma',t:'vf',q:'"Rain on Me" ganó un Grammy.',a:true},
+{al:'chroma',t:'vf',q:'"Chromatica" salió en 2016.',a:false},
+{al:'chroma',t:'ana',q:'Armá el título (sí, el pelo rosa)',w:'STUPID LOVE'},
+{al:'chroma',t:'ana',q:'Armá el título y abrí el paraguas',w:'RAIN ON ME'},
+// ---------- HARLEQUIN / CINE ----------
+{al:'harle',t:'mc',q:'¿Qué personaje hizo en "Joker: Folie à Deux"?',o:['Harley Quinn','Gatúbela','Hiedra Venenosa','Batichica'],a:0},
+{al:'harle',t:'mc',q:'¿A quién interpretó en "House of Gucci"?',o:['Patrizia Reggiani','Donatella Versace','Coco Chanel','Anna Wintour'],a:0},
+{al:'harle',t:'mc',q:'¿Por qué serie ganó un Globo de Oro?',o:['American Horror Story: Hotel','Glee','Euphoria','The Crown'],a:0},
+{al:'harle',t:'mc',q:'"Harlequin" (2024) es un disco que acompaña a la película…',o:['Joker: Folie à Deux','House of Gucci','Barbie','Wicked'],a:0},
+{al:'harle',t:'ord',q:'Ordená sus películas de la más vieja a la más nueva',o:['A Star Is Born','House of Gucci','Joker: Folie à Deux']},
+{al:'harle',t:'vf',q:'"Hold My Hand" es de la película "Top Gun: Maverick".',a:true},
+// ---------- MAYHEM ----------
+{al:'mayhem',t:'mc',q:'¿Cuál fue el primer single de "Mayhem"?',o:['Disease','Abracadabra','Die with a Smile','Zombieboy'],a:0},
+{al:'mayhem',t:'mc',q:'¿Con quién canta "Die with a Smile"?',o:['Bruno Mars','Ed Sheeran','The Weeknd','Harry Styles'],a:0},
+{al:'mayhem',t:'mc',q:'¿Cuánta gente fue a su show gratis en Copacabana, en 2025?',o:['Unos 2,1 millones','Unas 500 mil','Unas 900 mil','Unos 5 millones'],a:0},
+{al:'mayhem',t:'mc',q:'¿Qué Grammy ganó "Mayhem" en 2026?',o:['Mejor álbum vocal pop','Álbum del año','Mejor álbum de rock','Mejor álbum de reggaetón'],a:0},
+{al:'mayhem',t:'mc',q:'¿Quién se llevó el Álbum del año 2026, ganándole a "Mayhem"?',o:['Bad Bunny','Taylor Swift','Sabrina Carpenter','Kendrick Lamar'],a:0},
+{al:'mayhem',t:'mc',q:'¿Cómo se llama la gira de "Mayhem"?',o:['The Mayhem Ball','The Monster Ball','Enigma','Dive Bar Tour'],a:0},
+{al:'mayhem',t:'mc',q:'En "Merlina" (temporada 2) apareció como una profesora llamada…',o:['Rosaline Rotwood','Patrizia Reggiani','Ally Campana','Lee Quinzel'],a:0},
+{al:'mayhem',t:'mc',q:'¿Qué festival encabezó en abril de 2025?',o:['Coachella','Lollapalooza Argentina','Glastonbury','Cosquín Rock'],a:0},
+{al:'mayhem',t:'vf',q:'"Mayhem" ganó el Grammy al álbum del año 2026.',a:false},
+{al:'mayhem',t:'vf',q:'El show en la playa de Copacabana fue gratis.',a:true},
+{al:'mayhem',t:'ana',q:'Armá el título (sin varita mágica)',w:'ABRACADABRA'},
+{al:'mayhem',t:'ana',q:'Armá el título. No es contagioso',w:'DISEASE'},
+{al:'mayhem',t:'ana',q:'Armá el título del disco del caos',w:'MAYHEM'},
+// ---------- LOOKS Y POLÉMICAS ----------
+{al:'looks',t:'mc',q:'Look descrito: vestido hecho de bifes crudos, con cartera y botas al tono. ¿En qué año lo usó en los VMAs?',o:['2010','2008','2013','2016'],a:0},
+{al:'looks',t:'mc',q:'¿Qué organización protestó por el vestido de carne?',o:['PETA','La FIFA','La NASA','El club de carniceros de Nueva York'],a:0},
+{al:'looks',t:'mc',q:'Look descrito: abrigo entero hecho de peluches de la rana René. ¿Quién lo diseñó?',o:['Jean-Charles de Castelbajac','Donatella Versace','Karl Lagerfeld','Tu tía con la máquina de coser'],a:0},
+{al:'looks',t:'mc',q:'Look descrito: llega a los Grammy adentro de un huevo gigante, cargado por modelos. ¿Qué año?',o:['2011','2009','2014','2019'],a:0},
+{al:'looks',t:'mc',q:'Look descrito: en la Met Gala 2019 se sacó capa tras capa hasta quedar en ropa interior. ¿Cuántos looks mostró?',o:['4','2','7','10'],a:0},
+{al:'looks',t:'mc',q:'Look descrito: el sombrero rosa de ala ancha de la era Joanne. ¿Qué era?',o:['Joanne','Chromatica','ARTPOP','The Fame'],a:0},
+{al:'looks',t:'mc',q:'El video de "Judas" generó críticas de…',o:['Grupos religiosos','La liga de fútbol','Los veganos','Los dentistas'],a:0},
+{al:'looks',t:'mc',q:'Look descrito: vestido-máquina que la hizo flotar, presentado en 2013. ¿Cómo se llamaba?',o:['Volantis','Chromatica','Monster','Aura'],a:0},
+{al:'looks',t:'ord',q:'Ordená estos momentos del más viejo al más nuevo',o:['Vestido de carne','Llegada en el huevo','Super Bowl','Copacabana']},
+// ---------- MONSTER DE LEY (fandom y general) ----------
+{al:'fandom',t:'mc',q:'¿Cuál es el nombre real de Lady Gaga?',o:['Stefani Joanne Angelina Germanotta','Stephanie Ann Gaga','Joanne Stefani Moretti','Estefanía Gagliardi'],a:0},
+{al:'fandom',t:'mc',q:'Su nombre artístico viene de una canción de Queen. ¿Cuál?',o:['Radio Ga Ga','Bohemian Rhapsody','We Will Rock You','Don\'t Stop Me Now'],a:0},
+{al:'fandom',t:'mc',q:'¿Cómo le dicen sus fans a ella?',o:['Mother Monster','Queen B','Material Girl','La Tía Gaga'],a:0},
+{al:'fandom',t:'mc',q:'El saludo oficial de los Little Monsters es…',o:['Las garras arriba (Paws up)','El pulgar arriba','El corazón con las manos','El saludo vulcano'],a:0},
+{al:'fandom',t:'mc',q:'¿En qué ciudad nació?',o:['Nueva York','Los Ángeles','Chicago','Lanús'],a:0},
+{al:'fandom',t:'mc',q:'¿En qué año nació?',o:['1986','1982','1990','1979'],a:0},
+{al:'fandom',t:'mc',q:'¿Cómo se llama su marca de maquillaje?',o:['Haus Labs','Fenty Beauty','Rare Beauty','Kylie Cosmetics'],a:0},
+{al:'fandom',t:'mc',q:'¿Cómo se llama su fundación?',o:['Born This Way Foundation','Monster Foundation','Little Monsters Fund','Chromatica Trust'],a:0},
+{al:'fandom',t:'mc',q:'¿En qué ciudad hizo su residencia "Enigma"?',o:['Las Vegas','Londres','París','Mar del Plata'],a:0},
+{al:'fandom',t:'mc',q:'¿Cómo se llama el equipo creativo que arma sus looks y shows?',o:['Haus of Gaga','Gaga Squad','Monster Factory','Team Stefani'],a:0},
+{al:'fandom',t:'ord',q:'Ordená los discos del más viejo al más nuevo',o:['The Fame','Born This Way','ARTPOP','Joanne']},
+{al:'fandom',t:'ord',q:'Ordená los discos del más viejo al más nuevo',o:['Joanne','Chromatica','Harlequin','Mayhem']},
+{al:'fandom',t:'ord',q:'Ordená las canciones de la más vieja a la más nueva',o:['Just Dance','Bad Romance','Applause','Shallow']},
+{al:'fandom',t:'ord',q:'Ordená las canciones de la más vieja a la más nueva',o:['Born This Way','Million Reasons','Rain on Me','Abracadabra']},
+{al:'fandom',t:'ord',q:'Ordená las colaboraciones de la más vieja a la más nueva',o:['Telephone','Shallow','Rain on Me','Die with a Smile']},
+{al:'fandom',t:'vf',q:'Sus fans se llaman "Little Monsters".',a:true},
+{al:'fandom',t:'vf',q:'Nació en Londres.',a:false},
+// ---------- ENCUESTAS MONSTRUOSAS (sin respuesta correcta: suma la mayoría) ----------
+{al:'fandom',t:'enc',q:'Tu ex te escribe "hola, cómo andás". ¿Qué tema ponés a todo volumen?',o:['Bad Romance','Million Reasons','Judas','Stupid Love']},
+{al:'fandom',t:'enc',q:'Lunes 8 a.m., llueve y no hay colectivo. ¿Qué tema te salva?',o:['Rain on Me','Just Dance','Applause','Shallow']},
+{al:'fandom',t:'enc',q:'Entrás a una fiesta y nadie te conoce. Tu tema de entrada es…',o:['Abracadabra','Born This Way','Paparazzi','Poker Face']},
+{al:'fandom',t:'enc',q:'Si fueras un look de Gaga, serías…',o:['El vestido de carne','El sombrero rosa de Joanne','El huevo de los Grammy','El traje de rana René']},
+{al:'fandom',t:'enc',q:'¿Qué era te representa en un domingo de resaca?',o:['Joanne','Mayhem','ARTPOP','The Fame']},
+{al:'fandom',t:'enc',q:'Karaoke con amigos: elegís…',o:['Shallow (y gritás la nota larga)','Telephone','Alejandro','Die with a Smile']},
+{al:'fandom',t:'enc',q:'Te ganás el boleto dorado. ¿Qué le decís a Gaga?',o:['"Paws up, Mother Monster"','Me pongo a llorar y no digo nada','Le pido la parte 2 de "Telephone"','Le muestro mi tatuaje de ARTPOP']},
 ];
 
 (function(){
 const $=s=>document.querySelector(s);
 const COLS=['#FF6B6B','#8C7BFF','#FFB84D','#4FD1C5','#C8F560','#FF4FA3','#5BA8FF','#F7D154'];
-const KIND={mc:'Trivia',vf:'Verdadero o falso',ord:'Ordenar',ana:'Armá el título'};
+const KIND={mc:'Trivia',vf:'V o F',ord:'Ordenar',ana:'Armá el título',enc:'Encuesta monstruosa'};
 let room=null,base=null,me='',myName='',S=null,lastSt=0,hostSeen=0,code='';
 let toastT=0;function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.append(e)}e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
 function show(id){['home','lobby','play','end'].forEach(x=>$('#'+x).hidden=x!==id)}
 try{myName=localStorage.getItem('gg-name')||''}catch(e){}$('#nm').value=myName;
 function hsh(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function colorOf(p){return COLS[hsh(p)%COLS.length]}
+let myAv='';try{myAv=localStorage.getItem('gg-av')||''}catch(e){}
+function avOf(p){if(p===me)return myAv;try{const x=room&&room.peers().find(q=>q.peer===p);const d=x&&x.presence&&x.presence.av;return typeof d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d)?d:''}catch(e){return ''}}
+function planeHTML(p){const d=avOf(p);const face=d?'<image href="'+d+'" x="78" y="20" width="30" height="30" clip-path="url(#win)" preserveAspectRatio="xMidYMid slice"/>':'<circle cx="93" cy="35" r="15" fill="'+colorOf(p)+'"/>';
+ return '<div class="flight"><svg viewBox="0 0 260 90"><defs><clipPath id="win"><circle cx="93" cy="35" r="15"/></clipPath></defs><g class="cl"><ellipse cx="40" cy="70" rx="26" ry="9" fill="#fff8"/><ellipse cx="210" cy="22" rx="22" ry="7" fill="#fff8"/></g><g class="pl"><path d="M20 40 Q20 26 40 26 L170 26 Q205 28 215 40 Q205 52 170 54 L40 54 Q20 54 20 40Z" fill="#fff" stroke="#3a2600" stroke-width="2"/><path d="M110 26 L135 4 L150 4 L140 26Z M110 54 L135 78 L150 78 L140 54Z" fill="#FF3EA5" stroke="#3a2600" stroke-width="2"/><path d="M28 30 L18 12 L32 12 L44 28Z" fill="#8B5CFF" stroke="#3a2600" stroke-width="2"/><circle cx="93" cy="35" r="16" fill="#3a2600"/>'+face+'<circle cx="125" cy="36" r="6" fill="#33E1FF" stroke="#3a2600" stroke-width="1.5"/><circle cx="145" cy="36" r="6" fill="#33E1FF" stroke="#3a2600" stroke-width="1.5"/><path d="M205 33 Q214 40 205 47" fill="none" stroke="#3a2600" stroke-width="2"/></g><text x="250" y="84" text-anchor="end" font-family="DM Sans,sans-serif" font-weight="800" font-size="11" fill="#3a2600">→ LONDRES ✈</text></svg></div>'}
+function avHTML(p,n){const d=avOf(p);return '<span class="av" style="background:'+colorOf(p)+'">'+(d?'<img src="'+d+'" alt="">':esc((n||'?')[0]).toUpperCase())+'</span>'}
+function showPh(){const b=$('#phBtn');b.classList.toggle('on',!!myAv);if(myAv)$('#phImg').src=myAv;$('#phTxt').style.display=myAv?'none':''}
+showPh();
+$('#phIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,72,72);let q=.7,d=c.toDataURL('image/jpeg',q);while(d.length>5000&&q>.2){q-=.1;d=c.toDataURL('image/jpeg',q)}myAv=d;try{localStorage.setItem('gg-av',d)}catch(_){}showPh();try{room&&room.presence({n:myName,av:myAv})}catch(_){}URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
 function shuffle(a,seed){a=a.slice();let x=seed||Math.floor(Math.random()*1e9);for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
@@ -275,7 +366,7 @@ async function connect(c){code=c.toUpperCase();$('#err').textContent='';
  room.on('ans',m=>{if(!amHost()||!m.data||S.phase!=='q'||m.data.i!==S.i||S.ans[m.peer])return;S.ans[m.peer]={a:m.data.a,ms:Math.max(0,Math.min(S.dur,m.data.ms|0))};pub();if(everyone())setTimeout(reveal,600)});
  room.on('bz',m=>{if(m.data)RX.buzz(m.data.k,m.data.v|0)});
  room.onPeers(()=>{if(S)render()});
- try{room.presence({n:myName})}catch(e){}
+ try{room.presence({n:myName,av:myAv||null})}catch(e){}
  return true}
 function present(){try{return new Set(room.peers().map(p=>p.peer))}catch(e){return new Set([me])}}
 function amHost(){if(!S)return false;if(S.host===me)return true;// si el anfitrión no aparece hace 8 s, toma el control el primero presente
@@ -287,7 +378,7 @@ function everyone(){const pr=present();return S.order.filter(p=>pr.has(p)).every
 function saveName(){myName=$('#nm').value.trim().slice(0,16);try{localStorage.setItem('gg-name',myName)}catch(e){}return !!myName}
 $('#newRoom').onclick=async()=>{RX.unlock();if(!saveName()){$('#err').textContent='Poné tu nombre';$('#nm').focus();return}
  const c=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
- if(!await connect(c))return;S={gid:c+Date.now(),seq:0,host:me,phase:'lobby',order:[me],names:{[me]:myName},scores:{},set:{n:10,t:15},qs:[],i:-1,ans:{},dur:15000};S.scores[me]=0;pub()};
+ if(!await connect(c))return;S={gid:c+Date.now(),seq:0,host:me,phase:'lobby',order:[me],names:{[me]:myName},scores:{},set:{n:10,t:15,al:[]},qs:[],i:-1,ans:{},dur:15000};S.scores[me]=0;pub()};
 $('#joinF').onsubmit=async e=>{e.preventDefault();RX.unlock();if(!saveName()){$('#err').textContent='Poné tu nombre';return}const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==4){$('#err').textContent='El código tiene 4 letras';return}
  if(!await connect(c))return;room.emit('hi',{n:myName});setTimeout(()=>{if(!S){room.emit('hi',{n:myName})}},1500);setTimeout(()=>{if(!S)$('#err').textContent='No encontramos esa sala. Revisá el código.'},5000)};
 function leave(){try{room&&room.leave()}catch(e){}room=null;S=null;show('home')}
@@ -296,15 +387,20 @@ function confirmLeave(){return true}
 
 /* ---- sala ---- */
 function chips(el,vals,cur,fn){el.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>fn(v);el.append(b)})}
-function startGame(){if(!amHost())return;const n=S.set.n;// mezcla tipos: más trivia, y de todo un poco
- const by={mc:[],vf:[],ord:[],ana:[]};QB.forEach((q,i)=>by[q.t].push(i));Object.keys(by).forEach(k=>by[k]=shuffle(by[k]));
- const plan=[];const mix=['mc','vf','mc','ana','mc','ord','vf','mc','ana','mc','vf','ord','mc','ana','vf','mc','mc','ana','vf','ord'];
- for(let i=0;plan.length<n;i++){const t=mix[i%mix.length];const id=by[t].pop();if(id==null)continue;plan.push({id,p:hsh(S.gid+':'+plan.length)})}
+function startGame(){if(!amHost())return;const n=S.set.n,al=S.set.al||[];// los temas elegidos primero; si no alcanzan, se completa con el resto
+ const mkBy=f=>{const by={mc:[],vf:[],ord:[],ana:[],enc:[]};QB.forEach((q,i)=>{if(f(q))by[q.t].push(i)});Object.keys(by).forEach(k=>by[k]=shuffle(by[k]));return by};
+ const pri=mkBy(q=>!al.length||al.includes(q.al)||q.t==='enc'),sec=mkBy(q=>al.length&&!al.includes(q.al)&&q.t!=='enc');
+ const plan=[],used=new Set();const mix=['mc','vf','ana','mc','enc','ord','mc','vf','ana','mc','ord','mc','enc','vf','ana','mc','vf','mc','ord','ana','enc','mc'];
+ for(let i=0;plan.length<n&&i<600;i++){const t=mix[i%mix.length];let id=pri[t].pop();if(id==null)id=sec[t].pop();if(id==null||used.has(id))continue;used.add(id);plan.push({id,p:hsh(S.gid+':'+plan.length)})}
+ if(plan.length<n){shuffle(QB.map((q,i)=>i)).forEach(id=>{if(plan.length<n&&!used.has(id)){used.add(id);plan.push({id,p:hsh(S.gid+':'+plan.length)})}})}
  S.qs=plan;S.i=-1;Object.keys(S.scores).forEach(k=>S.scores[k]=0);S.order.forEach(p=>S.scores[p]=0);S.dur=S.set.t*1000;next()}
 function next(){S.i++;if(S.i>=S.qs.length){S.phase='end';pub();return}S.phase='q';S.ans={};S.last={};S.ends=Date.now()+S.dur+600;pub()}
 function correct(q,perm,a){if(q.t==='mc')return a===q.a;if(q.t==='vf')return a===q.a;if(q.t==='ord')return Array.isArray(a)&&a.join('|')===q.o.join('|');if(q.t==='ana')return String(a)===q.w;return false}
-function reveal(){if(!amHost()||S.phase!=='q')return;const q=QB[S.qs[S.i].id];S.last={};
- for(const p in S.ans){const r=S.ans[p];if(correct(q,S.qs[S.i].p,r.a)){const pts=400+Math.round(600*(1-r.ms/S.dur));S.scores[p]=(S.scores[p]||0)+pts;S.last[p]=pts}else S.last[p]=0}
+function reveal(){if(!amHost()||S.phase!=='q')return;const q=QB[S.qs[S.i].id];S.last={};S.first=null;S.votes=null;
+ if(q.t==='enc'){const v=[0,0,0,0];for(const p in S.ans){const a=S.ans[p].a;if(a>=0&&a<4)v[a]++}const mx=Math.max(...v);S.votes=v;
+  for(const p in S.ans){const r=S.ans[p];if(mx>0&&v[r.a]===mx){const pts=200+Math.round(300*(1-r.ms/S.dur));S.scores[p]=(S.scores[p]||0)+pts;S.last[p]=pts}else S.last[p]=0}}
+ else{let best=null;for(const p in S.ans){const r=S.ans[p];if(correct(q,S.qs[S.i].p,r.a)){let pts=400+Math.round(600*(1-r.ms/S.dur));if(!best||r.ms<S.ans[best].ms)best=p;S.scores[p]=(S.scores[p]||0)+pts;S.last[p]=pts}else S.last[p]=0}
+  if(best){S.scores[best]+=100;S.last[best]+=100;S.first=best}}
  S.phase='rev';S.ends=Date.now()+4500;pub()}
 setInterval(()=>{if(!S||!amHost())return;const n=Date.now();if(S.phase==='q'&&n>S.ends)reveal();else if(S.phase==='rev'&&n>S.ends)next();else if(n-(S.now||0)>2000)pub()},250);
 $('#startBtn').onclick=()=>{RX.unlock();if(amHost())startGame()};
@@ -314,22 +410,27 @@ $('#againBtn').onclick=()=>{if(amHost()){S.phase='lobby';S.gid=code+Date.now();p
 let shownQ=-1,myAns=null,ordSel=[],anaSel=[];
 function render(){if(!S){show('home');return}
  if(S.phase==='lobby'){show('lobby');RX.off();$('#codeTxt').textContent=code;const pr=present();
-  $('#plist').innerHTML='';S.order.forEach(p=>{const d=document.createElement('div');d.className='pl';d.style.opacity=pr.has(p)?1:.4;const n=S.names[p]||'…';d.innerHTML='<span class="av" style="background:'+colorOf(p)+'">'+esc(n[0]||'?').toUpperCase()+'</span><span></span>'+(p===S.host?'<span class="hst">anfitrión</span>':'');d.children[1].textContent=n;$('#plist').append(d)});
+  $('#plist').innerHTML='';S.order.forEach(p=>{const d=document.createElement('div');d.className='pl';d.style.opacity=pr.has(p)?1:.4;const n=S.names[p]||'…';d.innerHTML=avHTML(p,n)+'<span></span>'+(p===S.host?'<span class="hst">anfitrión</span>':'');d.children[1].textContent=n;$('#plist').append(d)});
   const h=amHost();$('#cfg').style.display=h?'':'none';$('#startBtn').style.display=h?'':'none';$('#lobWait').textContent=h?'Compartí el código con tus amigos':'Esperando que el anfitrión empiece…';
-  if(h){chips($('#cN'),[5,10,15,20],S.set.n,v=>{S.set.n=v;pub()});chips($('#cT'),[10,15,20,30],S.set.t,v=>{S.set.t=v;S.dur=v*1000;pub()})}return}
+  const al=S.set.al||[];const ca=$('#cA');ca.innerHTML='';const mk=(lab,on,fn,col)=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',on);if(on&&col){b.style.background=col;b.style.borderColor=col;b.style.color='#0B0816'}b.onclick=fn;ca.append(b)};
+  mk('Todo mezclado',!al.length,()=>{S.set.al=[];pub()});Object.keys(ALB).forEach(k=>mk(ALB[k].n,al.includes(k),()=>{const x=S.set.al||[];S.set.al=x.includes(k)?x.filter(y=>y!==k):x.concat(k);pub()},ALB[k].c));
+  $('#gNote').textContent=S.set.n>20?'🎟️ Más de 20 consignas: el ganador se lleva el Boleto Dorado':'Con más de 20 consignas se juega el Boleto Dorado 🎟️';
+  if(h){chips($('#cN'),[5,10,15,20,25,30],S.set.n,v=>{S.set.n=v;pub()});chips($('#cT'),[10,15,20,30],S.set.t,v=>{S.set.t=v;S.dur=v*1000;pub()})}return}
  if(S.phase==='end'){show('end');RX.off();const rk=S.order.map(p=>[p,S.scores[p]||0]).sort((a,b)=>b[1]-a[1]);
-  const pod=$('#podium');pod.innerHTML='';const H=[150,110,80],ord=[1,0,2];ord.forEach(ix=>{const r=rk[ix];if(!r)return;const d=document.createElement('div');d.className='pod';d.innerHTML='<div class="nm"></div><div class="bar" style="height:'+H[ix]+'px;background:'+['#C8F560','#FFB84D','#FF6B6B'][ix]+'">'+(ix+1)+'</div><div class="pt">'+r[1]+' pts</div>';d.querySelector('.nm').textContent=S.names[r[0]]||'…';pod.append(d)});
+  const pod=$('#podium');pod.innerHTML='';const H=[150,110,80],ord=[1,0,2];ord.forEach(ix=>{const r=rk[ix];if(!r)return;const d=document.createElement('div');d.className='pod';d.innerHTML='<div style="display:flex;justify-content:center;margin-bottom:4px">'+avHTML(r[0],S.names[r[0]]).replace('class="av"','class="av" style="width:44px;height:44px;font-size:18px;background:'+colorOf(r[0])+'"')+'</div><div class="nm"></div><div class="bar" style="height:'+H[ix]+'px;background:'+['#FFD23F','#33E1FF','#FF3EA5'][ix]+'">'+(ix+1)+'</div><div class="pt">'+r[1]+' pts</div>';d.querySelector('.nm').textContent=S.names[r[0]]||'…';pod.append(d)});
   $('#finalRk').innerHTML='';rk.forEach((r,i)=>{const d=document.createElement('div');d.innerHTML='<span></span><span class="p">'+r[1]+'</span>';d.children[0].textContent=(i+1)+'. '+(S.names[r[0]]||'…');$('#finalRk').append(d)});
+  const tb=$('#ticketBox');tb.innerHTML='';if(S.qs.length>20&&rk[0]){const t=document.createElement('div');t.className='ticket';t.innerHTML='<h3>🎟️ BOLETO DORADO</h3>'+planeHTML(rk[0][0])+'<div>Mother Monster declara oficialmente a</div><div class="who"></div><div>Little Monster Supremx de esta sala</div><ul><li>Destino: Londres, como el concurso de "Applause" en 2013 (iTunes Festival)</li><li>Vale por: un viaje imaginario para ver a Gaga en vivo</li><li>Incluye: primera fila en el living de tu casa y llanto libre con Million Reasons</li><li>Ubicación: entre Jo Calderone y el huevo de los Grammy 2011</li><li>No incluye: pasaje, entrada, hotel ni la parte 2 de "Telephone"</li></ul><small>Boleto de mentira, hecho por fans. Sacale captura y presumilo igual.</small>';t.querySelector('.who').textContent=S.names[rk[0][0]]||'…';tb.append(t);winSfx(true)}
   $('#againBtn').style.display=amHost()?'':'none';return}
- show('play');RX.on();const Q=S.qs[S.i],q=QB[Q.id];$('#qn').textContent=(S.i+1)+'/'+S.qs.length;$('#kind').textContent=KIND[q.t];$('#mys').textContent=(S.scores[me]||0)+' pts';$('#sala').textContent='Sala '+code;
+ show('play');RX.on();const Q=S.qs[S.i],q=QB[Q.id];$('#qn').textContent=(S.i+1)+'/'+S.qs.length;$('#kind').textContent=KIND[q.t];const A=ALB[q.al]||{n:'',c:'#fff'};$('#alb').textContent=A.n;$('#alb').style.background=A.c;$('#mys').textContent=(S.scores[me]||0)+' pts';$('#sala').textContent='Sala '+code;
  if(S.phase==='q'){if(shownQ!==S.i){shownQ=S.i;myAns=null;ordSel=[];anaSel=[];drawQ(q,Q)}else if(myAns!=null)drawWait()}
  else if(S.phase==='rev')drawRev(q,Q);
  RX.layout()}
 function tLeft(){return Math.max(0,(S.ends-(Date.now()-(S._off||0))))}
-setInterval(()=>{if(!S||$('#play').hidden)return;const L=S.phase==='q'?tLeft():0,f=S.phase==='q'?Math.min(1,L/S.dur):0;$('#tleft').textContent=S.phase==='q'?Math.ceil(L/1000):'·';$('#ringC').style.strokeDashoffset=(106.8*(1-f)).toFixed(1);$('#ringC').style.stroke=f<.3?'#FF6B6B':'#C8F560'},100);
+setInterval(()=>{if(!S||$('#play').hidden)return;const L=S.phase==='q'?tLeft():0,f=S.phase==='q'?Math.min(1,L/S.dur):0;$('#tleft').textContent=S.phase==='q'?Math.ceil(L/1000):'·';$('#ringC').style.strokeDashoffset=(106.8*(1-f)).toFixed(1);$('#ringC').style.stroke=f<.3?'#FF3EA5':'#33E1FF'},100);
 function answer(a){if(myAns!=null||S.phase!=='q')return;myAns=a;const ms=S.dur-tLeft();try{room.emit('ans',{i:S.i,a,ms})}catch(e){}if(amHost()){S.ans[me]={a,ms:Math.max(0,ms)};pub();if(everyone())setTimeout(reveal,600)}drawWait()}
 function drawQ(q,Q){const c=$('#card');c.innerHTML='';const h=document.createElement('h2');h.textContent=q.q;c.append(h);
  if(q.t==='mc'){const ix=shuffle([0,1,2,3],Q.p);const w=document.createElement('div');w.className='opts';ix.forEach((k,n)=>{const b=document.createElement('button');b.type='button';b.className='op';b.innerHTML='<i>'+'ABCD'[n]+'</i><span></span>';b.children[1].textContent=q.o[k];b.onclick=()=>{b.classList.add('sel');answer(k)};w.append(b)});c.append(w)}
+ if(q.t==='enc'){const w=document.createElement('div');w.className='opts';const tip=document.createElement('div');tip.className='wait';tip.textContent='No hay respuesta correcta: suma quien vota con la mayoría 👀';q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='op';b.innerHTML='<i>'+'ABCD'[k]+'</i><span></span>';b.children[1].textContent=o;b.onclick=()=>{b.classList.add('sel');answer(k)};w.append(b)});c.append(w,tip)}
  if(q.t==='vf'){const w=document.createElement('div');w.className='opts vf';[['Verdadero',true],['Falso',false]].forEach(([l,v])=>{const b=document.createElement('button');b.type='button';b.className='op';b.textContent=l;b.onclick=()=>answer(v);w.append(b)});c.append(w)}
  if(q.t==='ord'){const items=shuffle(q.o,Q.p);const w=document.createElement('div');w.className='opts ord';const tip=document.createElement('div');tip.className='wait';tip.textContent='Tocalos en orden: primero el más viejo';
   const paint=()=>{[...w.children].forEach(b=>{const k=ordSel.indexOf(b.dataset.v);b.classList.toggle('on',k>=0);b.querySelector('i').textContent=k>=0?k+1:'·'})};
@@ -344,10 +445,17 @@ function drawWait(){const c=$('#card');let w=c.querySelector('.wait.st');if(!w){
 let revShown=-1;
 function drawRev(q,Q){if(revShown===S.i+':'+S.seq)return;revShown=S.i+':'+S.seq;shownQ=-1;const c=$('#card');c.innerHTML='';const r=document.createElement('div');r.className='res';const pts=S.last&&S.last[me];const did=S.ans&&S.ans[me];
  const big=document.createElement('div');big.className='big '+(pts?'good':'bad');big.textContent=pts?'¡Bien! +'+pts:(did?'Uy, no era…':'Se acabó el tiempo');
- const lab=document.createElement('div');lab.className='muted';lab.textContent='La respuesta era:';const an=document.createElement('div');an.className='ans';an.textContent=q.t==='mc'?q.o[q.a]:q.t==='vf'?(q.a?'Verdadero':'Falso'):q.t==='ord'?q.o.join(' → '):q.w;
+ const lab=document.createElement('div');lab.className='muted';let an;
+ if(q.t==='enc'){big.textContent=pts?'¡Pensás como la manada! +'+pts:(did?'Sos un monstruo único 🦄':'No votaste');big.className='big '+(pts?'good':'');lab.textContent='Así votó la sala:';an=document.createElement('div');an.className='bars';const v=S.votes||[0,0,0,0],tot=Math.max(1,v.reduce((a,b)=>a+b,0)),mx=Math.max(...v);q.o.forEach((o,k)=>{const d=document.createElement('div');if(mx>0&&v[k]===mx)d.className='win';d.innerHTML='<i style="width:'+Math.round(100*v[k]/tot)+'%"></i><span></span><b>'+v[k]+'</b>';d.children[1].textContent=o;an.append(d)})}
+ else{lab.textContent='La respuesta era:';an=document.createElement('div');an.className='ans';an.textContent=q.t==='mc'?q.o[q.a]:q.t==='vf'?(q.a?'Verdadero':'Falso'):q.t==='ord'?q.o.join(' → '):q.w}
+ const fr=document.createElement('div');fr.className='muted';fr.style.fontSize='13px';if(S.first)fr.textContent='⚡ '+(S.names[S.first]||'…')+' fue la más rápida (+100)';
  const rk=document.createElement('div');rk.className='rk';S.order.map(p=>[p,S.scores[p]||0]).sort((a,b)=>b[1]-a[1]).slice(0,5).forEach((x,i)=>{const d=document.createElement('div');d.innerHTML='<span></span><span class="p"></span>';d.children[0].textContent=(i+1)+'. '+(S.names[x[0]]||'…');d.children[1].textContent=x[1]+(S.last&&S.last[x[0]]?'  (+'+S.last[x[0]]+')':'');rk.append(d)});
- r.append(big,lab,an,rk);c.append(r);if(pts)RX.cheer();RX.layout()}
+ r.append(big,lab,an,fr,rk);c.append(r);if(pts)RX.cheer();RX.layout()}
 
+/* ---- sonido de acierto: destello mágico (reemplaza los aplausos) ---- */
+function winSfx(big){try{if(!ac)return;const t0=ac.currentTime;const out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+ const notes=big?[523.25,659.25,783.99,1046.5,1318.5,1567.98]:[659.25,987.77,1318.5];notes.forEach((f,i)=>{const t=t0+i*(big?.09:.07);[1,2.01,3.02].forEach((h,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=j?'sine':'triangle';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime([.22,.07,.03][j],t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+(big?1.1:.7));o.connect(g).connect(out);o.start(t);o.stop(t+1.2)})});
+ for(let k=0;k<(big?14:7);k++){const t=t0+.05+Math.random()*(big?.8:.4),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=2500+Math.random()*2500;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g).connect(out);o.start(t);o.stop(t+.15)}}catch(e){}}
 /* ---- burbujas de reacciones (las mismas del otro juego) ---- */
 const RX=(function(){const FUERA=['diosmio','diosmiom','fuegos'];const KEYS=FX.map(f=>f[0]).filter(k=>ICO[k]&&!FUERA.includes(k));const GOLD=[255,201,60],MAXT=10,DT=1/120,GRAV=1900;
  let R0=20,on=false,P={},els={},cnt={},exp={},Z=null,acc=0,last=0,idn=0,lastTap=0;const L=$('#bub');const G={x:0,y:1};
@@ -384,7 +492,7 @@ const RX=(function(){const FUERA=['diosmio','diosmiom','fuegos'];const KEYS=FX.m
  function setG(gx,gy){const a=scrA()*Math.PI/180,c=Math.cos(a),s=Math.sin(a);let x=gx*c+gy*s,y=-gx*s+gy*c;const m=Math.hypot(x,y);if(m<.15){x=0;y=.35}else{const k=Math.min(Math.max(m,.35),2.6)/m;x*=k;y*=k}G.x+=(x-G.x)*.4;G.y+=(y-G.y)*.4}
  let sens=false;function sensors(){if(sens)return;sens=true;addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;let gx=-g.x/9.81,gy=g.y/9.81;if(iOS){gx=-gx;gy=-gy}setG(gx,gy)})}
  function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();setTimeout(loadFa,50)}catch(e){}try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')sensors()}).catch(()=>{})}else sensors()}catch(e){}}
- return {on(){if(!on){on=true;L.style.display='';layout();setTimeout(()=>{Z=zone();fitR(Z);fill()},60)}},off(){on=false;L.style.display='none'},layout,buzz,unlock,cheer(){try{sfx('aplausos')}catch(e){}},_P:P,_els:els}})();
+ return {on(){if(!on){on=true;L.style.display='';layout();setTimeout(()=>{Z=zone();fitR(Z);fill()},60)}},off(){on=false;L.style.display='none'},layout,buzz,unlock,cheer(){winSfx()},_P:P,_els:els}})();
 window.__gg={get S(){return S},RX,QB,answer:a=>answer(a)};
 })();
 </script></body></html>
