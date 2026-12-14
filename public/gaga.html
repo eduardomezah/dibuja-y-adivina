@@ -164,7 +164,6 @@ input.f:focus{border-color:var(--violet)}
  <div class="code"><small>Código de la sala</small><b id="codeTxt">----</b></div>
  <div class="plist" id="plist"></div>
  <div class="cfg" id="cfg">
-  <label>Temas</label><div class="chips al" id="cA"></div>
   <label>Consignas</label><div class="chips" id="cN"></div><div class="note" id="gNote"></div>
   <label>Segundos por pregunta</label><div class="chips" id="cT"></div>
  </div>
@@ -187,8 +186,8 @@ input.f:focus{border-color:var(--violet)}
  <div class="rk" id="finalRk" style="width:min(420px,100%)"></div>
  <div class="spacer"></div>
  <div class="wait" id="endWait"></div>
- <button id="againBtn" class="btn" type="button" style="width:min(420px,100%)">⚡ Revancha (mismos temas)</button>
- <button id="lobbyBtn" class="btn alt" type="button" style="width:min(420px,100%)">Cambiar temas</button>
+ <button id="againBtn" class="btn" type="button" style="width:min(420px,100%)">⚡ Revancha</button>
+ <button id="lobbyBtn" class="btn alt" type="button" style="width:min(420px,100%)">Volver a la sala</button>
  <button id="leave3" class="btn alt" type="button" style="width:min(420px,100%)">Salir</button>
 </section>
 <div id="mus"><button type="button" id="musBtn" aria-label="Música">♪</button><div id="musP" hidden><div class="mt"><b id="musName">—</b><small>Música original de Gagamanía</small></div><div class="mc"><button type="button" id="musPrev" aria-label="Anterior">⏮</button><button type="button" id="musPlay" aria-label="Pausa">⏸</button><button type="button" id="musNext" aria-label="Siguiente">⏭</button></div><label class="mv">🔈<input type="range" id="musVol" min="0" max="100" value="35" aria-label="Volumen">🔊</label></div></div>
@@ -446,8 +445,7 @@ function render(){if(!S){show('home');return}
  if(S.phase==='lobby'){show('lobby');RX.off();$('#codeTxt').textContent=code;const pr=present();
   $('#plist').innerHTML='';S.order.forEach(p=>{const d=document.createElement('div');d.className='pl';d.style.opacity=pr.has(p)?1:.4;const n=S.names[p]||'…';d.innerHTML=avHTML(p,n)+'<span></span>'+(p===S.host?'<span class="hst">anfitrión</span>':'');d.children[1].textContent=n;$('#plist').append(d)});
   const h=amHost();$('#cfg').style.display=h?'':'none';$('#startBtn').style.display=h?'':'none';$('#lobWait').textContent=h?'Compartí el código con tus amigos':'Esperando que el anfitrión empiece…';
-  const al=S.set.al||[];const ca=$('#cA');ca.innerHTML='';const mk=(lab,on,fn,col)=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',on);if(on&&col){b.style.background=col;b.style.borderColor=col;b.style.color='#0B0816'}b.onclick=fn;ca.append(b)};
-  mk('Todo mezclado',!al.length,()=>{S.set.al=[];pub()});Object.keys(ALB).forEach(k=>mk(ALB[k].n,al.includes(k),()=>{const x=S.set.al||[];S.set.al=x.includes(k)?x.filter(y=>y!==k):x.concat(k);pub()},ALB[k].c));
+  S.set.al=[];
   $('#gNote').textContent=S.set.n>20?'🎟️ Más de 20 consignas: el ganador se lleva el Boleto Dorado':'Con más de 20 consignas se juega el Boleto Dorado 🎟️';
   if(h){chips($('#cN'),[5,10,15,20,25,30],S.set.n,v=>{S.set.n=v;pub()});chips($('#cT'),[10,15,20,30],S.set.t,v=>{S.set.t=v;S.dur=v*1000;pub()})}return}
  if(S.phase==='end'){show('end');RX.off();const rk=S.order.map(p=>[p,S.scores[p]||0]).sort((a,b)=>b[1]-a[1]);
