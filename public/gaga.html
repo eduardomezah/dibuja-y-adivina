@@ -127,6 +127,14 @@ input.f:focus{border-color:var(--violet)}
 .cdn{font:800 96px/1 'Bricolage Grotesque';background:linear-gradient(90deg,#FF3EA5,#FFE14D,#33E1FF);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:100px}
 .cdn.pop{animation:cdpop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes cdpop{from{transform:scale(.3);opacity:0}}
 .cds{font:800 14px 'DM Sans'}
+#who{flex:none;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;justify-content:center}
+#who::-webkit-scrollbar{display:none}
+#who .w{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:44px;opacity:.38;transition:opacity .2s,transform .2s}
+#who .w .av{width:30px;height:30px;border:2px solid transparent}
+#who .w small{font:700 9px 'DM Sans';max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who .w.done{opacity:1;transform:translateY(-2px)}#who .w.done .av{border-color:var(--cyan);box-shadow:0 0 10px rgba(51,225,255,.6)}
+#who .w b{position:absolute;right:2px;top:-4px;width:16px;height:16px;border-radius:99px;font:800 10px 'DM Sans';display:grid;place-items:center}
+#who .w b.ok{background:#33E1FF;color:#0B0816}#who .w b.no{background:#FF3EA5;color:#fff}#who .w b.go{background:#FFE14D;color:#0B0816}
 /* final */
 #end{align-items:center;gap:12px;overflow:auto}
 .podium{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
@@ -175,6 +183,7 @@ input.f:focus{border-color:var(--violet)}
 <section id="play" class="scr" hidden>
  <div class="top"><span class="qn" id="qn">1/10</span><span class="alb" id="alb"></span><span class="kind" id="kind">Trivia</span><span class="myscore" id="mys">0 pts</span>
   <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#2E2950" stroke-width="5"/><circle id="ringC" cx="20" cy="20" r="17" fill="none" stroke="#33E1FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="tleft">15</b></div></div>
+ <div id="who"></div>
  <div id="stage"><div id="bub"></div><div id="card"></div></div>
  <div class="foot"><a href="#" id="leave2">Salir</a><span id="sala"></span></div>
 </section>
@@ -457,6 +466,7 @@ function render(){if(!S){show('home');return}
   [[top('f',0),'⚡','La más rápida del oeste','primera en acertar más veces'],[top('b',2),'🔥','Racha de fuego','la racha de aciertos más larga'],[top('u',0),'🦄','Monstruo único','votó distinto a todos en las encuestas'],[top('to',1),'🐢','Llegó tarde a la fiesta','se le pasó el tiempo más veces']].forEach(([p,e,t,d])=>{if(!p)return;const x=document.createElement('div');x.className='aw';x.innerHTML='<b>'+e+'</b><div><strong></strong><span></span></div>';x.querySelector('strong').textContent=t+': '+nm(p);x.querySelector('span').textContent=d;aw.append(x)});
   const h=amHost();$('#againBtn').style.display=h?'':'none';$('#lobbyBtn').style.display=h?'':'none';$('#endWait').textContent=h?'':'Esperando la revancha del anfitrión…';return}
  show('play');RX.on();const Q=S.qs[S.i],q=QB[Q.id];$('#qn').textContent=(S.i+1)+'/'+S.qs.length;$('#kind').textContent=KIND[q.t];const A=ALB[q.al]||{n:'',c:'#fff'};$('#alb').textContent=A.n;$('#alb').style.background=A.c;$('#mys').textContent=(S.scores[me]||0)+' pts';$('#sala').textContent='Sala '+code;
+ drawWho();
  if(S.phase==='cd'){drawCd(q,Q)}
  else if(S.phase==='q'){if(shownQ!==S.i){shownQ=S.i;myAns=null;ordSel=[];anaSel=[];drawQ(q,Q)}else if(myAns!=null)drawWait()}
  else if(S.phase==='rev')drawRev(q,Q);
@@ -469,6 +479,12 @@ function drawCd(q,Q){const k=S.gid+':'+S.i;const c=$('#card');if(cdKey!==k){cdKe
  const L=tLeft(),n=Math.ceil(L/1000);const el=c.querySelector('.cdn');if(!el)return;if(n!==cdLast){cdLast=n;el.textContent=n>3?'⏳':n>0?n:'¡YA!';el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');beep(n)}}
 function beep(n){try{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=n>0?660:1320;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+(n>0?.18:.45));o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)}catch(e){}}
 setInterval(()=>{if(S&&S.phase==='cd'&&!$('#play').hidden){const Q=S.qs[S.i];drawCd(QB[Q.id],Q)}},100);
+// quién ya respondió (en vivo) y quién acertó (al revelar)
+function drawWho(){const w=$('#who');const pr=present();const ps=S.order.filter(p=>pr.has(p)||(S.ans&&S.ans[p]));w.innerHTML='';
+ ps.forEach(p=>{const d=document.createElement('div');const ans=S.ans&&S.ans[p];d.className='w'+(ans||S.phase==='rev'?' done':'');d.innerHTML=avHTML(p,S.names[p])+'<small></small>';d.querySelector('small').textContent=p===me?'Vos':(S.names[p]||'…');
+  if(S.phase==='q'&&ans){const b=document.createElement('b');b.className='go';b.textContent='✓';d.append(b)}
+  if(S.phase==='rev'&&S.last){const b=document.createElement('b');const ok=S.last[p]>0;b.className=ok?'ok':'no';b.textContent=ok?'✓':'✗';d.append(b)}
+  w.append(d)})}
 function tLeft(){return Math.max(0,(S.ends-(Date.now()-(S._off||0))))}
 setInterval(()=>{if(!S||$('#play').hidden)return;const L=S.phase==='q'?tLeft():0,f=S.phase==='q'?Math.min(1,L/S.dur):0;$('#tleft').textContent=S.phase==='q'?Math.ceil(L/1000):'·';$('#ringC').style.strokeDashoffset=(106.8*(1-f)).toFixed(1);$('#ringC').style.stroke=f<.3?'#FF3EA5':'#33E1FF'},100);
 function answer(a){if(myAns!=null||S.phase!=='q')return;myAns=a;const ms=S.dur-tLeft();try{room.emit('ans',{i:S.i,a,ms})}catch(e){}if(amHost()){S.ans[me]={a,ms:Math.max(0,ms)};pub();if(everyone())setTimeout(reveal,600)}drawWait()}
