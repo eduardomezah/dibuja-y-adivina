@@ -147,7 +147,7 @@ body.writing #mus{display:none}
 .toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--card);border:2px solid var(--yel);border-radius:99px;padding:8px 16px;font-weight:800;z-index:50;font-size:14px}
 
 :root{--bg:#07060F;--card:rgba(20,16,40,.78);--chip:rgba(48,40,90,.85);--line:rgba(140,120,255,.35);--yel:#FFE45C;--ora:#FF8A3D;--tea:#36F1CD;--red:#FF3D7F;--vio:#9D6BFF;--mute:#B9B2E0;--txt:#FBF8FF}
-body{background:#07060F}
+body{background:radial-gradient(90% 55% at 10% 0%,rgba(157,107,255,.25),transparent 60%),radial-gradient(80% 50% at 100% 30%,rgba(54,241,205,.14),transparent 60%),radial-gradient(90% 60% at 50% 110%,rgba(255,61,127,.2),transparent 60%),#07060F}
 #kal{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .4s}
 #vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(7,6,15,.3) 0%,rgba(7,6,15,.6) 60%,rgba(7,6,15,.85) 100%)}
 .scr{z-index:1}
@@ -208,7 +208,7 @@ body{background:#07060F}
 #chat{display:none}
 body.rev #chat{display:flex}
 </style></head><body>
-<canvas id="kal"></canvas><div id="vig"></div>
+
 <section id="home" class="scr">
  <div><div class="bolt">⚡</div><h1 class="logo"><b>REFLEJO</b></h1><div class="sub">Suena un sonido. El más rápido en tocarlo, gana.</div></div>
  <div class="homebox">
@@ -304,26 +304,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function nm(p){return (S&&S.names[p])||'…'}
 
 /* ---- caleidoscopio ---- */
-const KAL=(function(){const cv=$('#kal'),x=cv.getContext('2d');const wd=document.createElement('canvas'),wx=wd.getContext('2d');const N=8;let W=0,H=0,R=0,sc=1,parts=[],energy=.25,hue=200,last=0,imgs={},focus=[],spin=0;
- function img(k){if(imgs[k])return imgs[k];const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent((ICO[k]||'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));imgs[k]=i;return i}
- function size(){sc=Math.min(1.25,(window.devicePixelRatio||1))*.55;W=cv.width=Math.round(innerWidth*sc);H=cv.height=Math.round(innerHeight*sc);R=Math.hypot(W,H)/2;wd.width=Math.ceil(R);wd.height=Math.ceil(R*Math.tan(Math.PI/N))+2}
- addEventListener('resize',size);size();
- function add(k,big){const pool=focus.length?focus:KEYS;const key=k||pool[Math.floor(Math.random()*pool.length)];parts.push({r:Math.random()*R*.95,a:Math.random(),v:(.15+Math.random()*.5)*(Math.random()<.5?-1:1),dr:(Math.random()-.4)*40,s:(big?.5:.18+Math.random()*.32)*R*.35,k:Math.random()<.55?key:null,h:Math.random()*360,life:1,dl:.04+Math.random()*.08})}
- for(let i=0;i<26;i++)add();
- function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(document.hidden)return;
-  energy+=(.22-energy)*dt*.6;hue=(hue+dt*(8+energy*60))%360;spin+=dt*(.05+energy*.6);
-  while(parts.length<26+energy*30)add();
-  wx.setTransform(1,0,0,1,0,0);wx.globalCompositeOperation='source-over';wx.fillStyle='hsl('+hue+',70%,'+(6+energy*6)+'%)';wx.fillRect(0,0,wd.width,wd.height);
-  wx.globalCompositeOperation='lighter';const th=Math.tan(Math.PI/N);
-  parts.forEach(p=>{p.a=(p.a+p.v*dt*(.4+energy*2.5)+1)%1;p.r+=p.dr*dt*(.5+energy*3);if(p.r<0||p.r>R)p.dr*=-1;p.life-=p.dl*dt*(energy>.6?2:1);
-   const px=p.r,py=p.a*px*th;const al=Math.max(0,Math.min(1,p.life))*(.35+energy*.65);
-   if(p.k){const im=img(p.k);if(im.complete&&im.naturalWidth){wx.globalAlpha=al;const s=p.s*1.1;wx.save();wx.translate(px,py);wx.rotate(p.a*6+spin);wx.drawImage(im,-s/2,-s/2,s,s);wx.restore();wx.globalAlpha=1}}
-   else{const g=wx.createRadialGradient(px,py,0,px,py,p.s);const hh=(p.h+hue)%360;g.addColorStop(0,'hsla('+hh+',95%,65%,'+al+')');g.addColorStop(1,'hsla('+((hh+60)%360)+',95%,50%,0)');wx.fillStyle=g;wx.beginPath();wx.arc(px,py,p.s,0,7);wx.fill()}});
-  parts=parts.filter(p=>p.life>0);
-  x.setTransform(1,0,0,1,0,0);x.fillStyle='#07060F';x.fillRect(0,0,W,H);x.translate(W/2,H/2);x.rotate(spin);
-  for(let i=0;i<N*2;i++){x.save();if(i%2){x.rotate((i+1)*Math.PI/N);x.scale(1,-1)}else x.rotate(i*Math.PI/N);x.beginPath();x.moveTo(0,0);x.lineTo(R,0);x.lineTo(R,R*th);x.closePath();x.clip();x.drawImage(wd,0,0);x.restore()}}
- requestAnimationFrame(frame);
- return {burst(keys,s){energy=Math.min(1.4,energy+(s||.6));if(keys&&keys.length){for(let i=0;i<10;i++)add(keys[i%keys.length],true)}},focus(keys){focus=keys||[]},calm(o){cv.style.opacity=o==null?1:o}}})();
+const KAL={burst(){},focus(){},calm(){}};
 
 /* ---- conexión ---- */
 async function connect(c){code=c.toUpperCase();$('#err').textContent='';
