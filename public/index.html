@@ -1208,7 +1208,7 @@ function lobbyExtras(ps,joined,nReady){const n=Date.now();const hide=()=>{const 
  if(joined&&!myReady&&fal.every(p=>p.isMe)&&ps.length>=2){clearTimeout(lobbyExtras.r);lobbyExtras.r=setTimeout(()=>{try{render()}catch(e){}},Math.max(500,Math.min(remindAt>n?remindAt-n:12200-(n-waitSince),26000)))}
  lobbyFx(joined)}
 // emojis de la sala de espera: unos pocos, en lugares al azar (iguales para todos) y cambian cada 20 s
-const LFX=['hola','holam','adios','risas','aplausos','bocina','silbato','cuac','muu','wow','que','fa3','beso','uy','toc','grillo','awoo','zumbido','pop','olala'];
+const LFX=['amor','beso','zumbido','grillo','hola','holam'];
 function lobbyFx(joined){let box=$('#lfx');const esp=$('#stepEspera');if(!esp)return;if(!box){box=document.createElement('div');box.id='lfx';const lab=document.createElement('div');lab.className='lfxl';lab.textContent=T_('Mientras esperan, tocá un emoji: todos lo escuchan');esp.insertBefore(lab,esp.children[1]||null);lab.after(box)}
  box.parentElement&&(box.previousElementSibling.hidden=box.hidden=!room||!joined);if(!room||!joined)return;
  const sl=Math.floor(Date.now()/20000);if(sl===lfxSlot&&box.children.length)return;lfxSlot=sl;box.innerHTML='';
