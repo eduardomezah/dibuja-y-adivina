@@ -1100,10 +1100,17 @@ $('#say').addEventListener('focus',()=>{kbFocusAt=Date.now();kbAct=Date.now();if
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#sendForm'))return;if(e.target.closest('.fxside')){e.preventDefault();return};if(kbGuess&&document.activeElement===$('#say'))kbHard();else if(document.body.classList.contains('typing')&&document.activeElement!==$('#say')){document.body.classList.remove('typing');clearInterval(vvPoll);kbGuess=false;setVV();fitSheet()}},true);
 $('#sendForm button').addEventListener('pointerdown',e=>{if(document.activeElement===$('#say'))e.preventDefault()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.fxside,#fxBar')&&(document.body.classList.contains('typing')||document.activeElement===$('#say')))setTimeout(endTyping,60)},true);
+/* filtro: juego para toda la familia, sin palabras ofensivas ni sexuales */
+const BAD_EX=new Set('puto puta putos putas putita putito putitos putitas pija pijas pene penes vagina vaginas concha conchas chota chotas poronga porongas verga vergas teta tetas culo culos orto ortos ojete ojetes coger cogi cogio cogiendo cogida cogido cojer semen condon condones vulva trola trolo trolos carajo hdp sexo sexy porno xxx fuck fucking shit sex dick pussy porn bitch cornudo cornuda pajero pajera tarado tarada pelotudo pelotuda boludo boluda forro forra gil gila'.split(' '));
+const BAD_PRE=['sexual','pornogr','masturb','prostitu','garch','pajer','pajea','pelotud','conchud','culiad','mogolic','espermat','esperma','orgasm','clitor','testicul','imbecil','estupid','idiot','maric','violad','violac','cagad','cagon','mierd','bolud','hijodeputa','hijaputa','putit','putaz','tetud','culon','culear'];
+function badWord(t){const n=String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ');const toks=n.split(/\s+/).filter(Boolean);const joined=toks.join('');if(/hijodeputa|hijadeputa/.test(joined))return true;return toks.some(w=>BAD_EX.has(w)||BAD_PRE.some(r=>w.startsWith(r)))}
+
+
 $('#sendForm').addEventListener('submit',async e=>{e.preventDefault();const t=clean($('#say').value);if(!t)return;$('#say').value='';
   const playing=S.phase==='draw',guessed=(S.guessed||[]).includes(me);
   if(playing&&amDrawer()&&myWord&&noac(t).includes(noac(myWord))){addLine('warm','',T_('No vale escribir la palabra.'));return}
   if(playing&&!amDrawer()&&!guessed&&S.hash&&gotKey!==keyOf(S)&&await hash(t)===S.hash){gotKey=keyOf(S);addGot(myName,true);if(ac&&FAS.correcto)sfx('correcto');else ding();{const w=dec(S.wd);if(w&&norm(t)!==norm(w)&&noac(w)!==norm(w)){addLine('warm','',T_('¡Bien! Acordate de las tildes: se escribe «')+w+'».');toast(T_('Acordate de las tildes: «')+w+'»')}}send('correct',{k:keyOf(S)});if(authNow)scoreCorrect(me);return}
+  if(badWord(t)){toast(T_('🙅 No se permiten palabras ofensivas ni de contenido sexual'));addLine('warm','',T_('Tu mensaje no se mandó: en este juego no se permiten palabras ofensivas ni de contenido sexual.'));return}
   const priv=playing&&(amDrawer()||guessed);
   addLine((priv?'priv':(playing&&!amDrawer()?'bad':''))+' mine',myName,t);send('guess',{t})});
 
@@ -1527,7 +1534,7 @@ function wire(room){
   room.on('sync',m=>{if(!m.data||m.data.to!==me)return;if(m.data.r&&m.data.r===keyOf(S)&&!amDrawer()){log=[];redraw();rsBuild=true}if(rsBuild&&m.data.fr&&m.data.id){log=log.filter(x=>x.id!==m.data.id)}const d=okStroke(m.data);if(!d||!d.p.length)return;const ck=keyOf(S)+'|'+d.id+'|'+d.p[0]+'|'+d.p.length;if(syncSeen.has(ck))return;syncSeen.add(ck);addPts(d.id,d.c,d.w,d.p)});
   room.on('undo',m=>{if(m.sameTab||m.peer!==S.drawer)return;const id=m.data&&m.data.id;log=log.filter(s=>s.id!==id);redraw()});
   room.on('clear',m=>{if(m.sameTab||m.peer!==S.drawer)return;log=[];redraw()});
-  room.on('guess',m=>{if(m.sameTab)return;const t=clean(m.data&&m.data.t);if(!t)return;
+  room.on('guess',m=>{if(m.sameTab)return;const t=clean(m.data&&m.data.t);if(!t||badWord(t))return;
     const priv=S.phase==='draw'&&(m.peer===S.drawer||(S.guessed||[]).includes(m.peer));
     if(priv&&!(amDrawer()||(S.guessed||[]).includes(me)))return;
     addLine(priv?'priv':(S.phase==='draw'&&m.peer!==S.drawer?'bad':''),nameOf(m.peer),t);
